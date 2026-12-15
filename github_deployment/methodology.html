@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Data and methodology | Professional Athlete Atlas</title>
+
+    <meta name="description"
+          content="Data provenance, geographical processing, socioeconomic indicators, statistical reliability and research limitations.">
+
+    <meta name="theme-color"
+          content="#172D3B">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link rel="stylesheet"
+          href="assets/atlas.css">
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <a class="brand" href="index.html">
+
+                <span class="brand-mark">
+                    
+<svg viewBox="0 0 32 32"
+     fill="none"
+     aria-hidden="true">
+
+    <circle cx="16" cy="16" r="12"
+            stroke="currentColor"
+            stroke-width="1.5"/>
+
+    <ellipse cx="16" cy="16"
+             rx="6" ry="12"
+             stroke="currentColor"
+             stroke-width="1.2"/>
+
+    <path d="M4 16h24 M7 9h18 M7 23h18"
+          stroke="currentColor"
+          stroke-width="1.2"/>
+
+    <circle cx="22" cy="10" r="3"
+            fill="#C49B52"
+            stroke="#172D3B"
+            stroke-width="1"/>
+
+</svg>
+
+                </span>
+
+                <span>
+                    Professional Athlete Atlas
+                    <small>Sport · Geography · Opportunity</small>
+                </span>
+
+            </a>
+
+            <nav class="site-nav"
+                 aria-label="Main navigation">
+
+                <a href="index.html" class="">Overview</a><a href="explore.html" class="">Interactive atlas</a><a href="maps.html" class="">Map gallery</a><a href="findings.html" class="">Findings</a><a href="methodology.html" class="active" aria-current=page>Data &amp; methods</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+
+        
+
+<style>
+.methodology-hero {background:linear-gradient(120deg,#10232F,#264C50);color:white}
+.methodology-hero .eyebrow {color:#A0D6C7}
+.methodology-hero h1 {font-size:clamp(35px,4.5vw,60px)}
+.methodology-hero p {color:#D2E0E2;max-width:850px;font-size:17px}
+.methodology-layout {display:grid;grid-template-columns:210px minmax(0,1fr);gap:35px;align-items:start}
+.methodology-nav {position:sticky;top:110px;max-height:75vh;overflow-y:auto;border-right:1px solid var(--border);padding-right:18px}
+.methodology-nav a {display:block;color:var(--muted);font-size:12px;line-height:1.5;padding:8px 0;text-decoration:none}
+.methodology-nav a:hover {color:var(--teal)}
+.methodology-body {min-width:0}
+.methodology-body section {padding:32px 0;border-bottom:1px solid var(--border);scroll-margin-top:110px}
+.methodology-body section:first-child {padding-top:0}
+.methodology-body h2 {font-size:clamp(25px,2.8vw,36px)}
+.methodology-body .card-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.source-producer {font-size:11px;color:var(--muted);font-weight:400}
+.source-metadata {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#F0F4F1;padding:15px;border-radius:8px;margin-bottom:18px}
+.source-metadata strong,.source-metadata span {display:block}
+.source-metadata strong {font-size:11px;color:var(--teal)}
+.source-metadata span {font-size:12px;overflow-wrap:anywhere}
+.source-controls {display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.formula-panel {background:#EAF1ED;border-left:4px solid var(--teal);padding:24px;margin:20px 0;border-radius:0 10px 10px 0}
+.formula-panel strong {display:block;font-size:17px;margin:10px 0}
+.methodology-body .stat-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1050px){
+    .methodology-layout {grid-template-columns:minmax(0,1fr);gap:25px}
+    .methodology-nav {position:relative;top:0;max-height:none;columns:2;background:white;border:1px solid var(--border);padding:18px;border-radius:10px}
+    .methodology-nav h3 {column-span:all}
+}
+@media(max-width:650px){
+    .methodology-nav {columns:1}
+    .methodology-body .card-grid,.source-metadata {grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<section class="methodology-hero"><div class="container">
+    <div class="eyebrow">Transparency · Methodology · Reproducibility</div>
+    <h1>Behind the maps.</h1>
+    <p>Understand where the data come from, how the geographical analysis was constructed, and what the evidence can and cannot establish.</p>
+    <div class="actions">
+        <a class="button light" href="#data-sources">Explore the data sources</a>
+        <a class="button outline" href="#limitations">Understand the limitations</a>
+    </div>
+</div></section>
+<div class="container methodology-layout">
+    <aside class="methodology-nav">
+        <h3>On this page</h3>
+        <nav aria-label="Methodology contents"><a href="#study-design">Study design</a><a href="#research-design">Why high-school locations?</a><a href="#data-sources">Data sources and producers</a><a href="#coverage">Coverage and exclusions</a><a href="#processing">Processing workflow</a><a href="#indicators">Indicator construction</a><a href="#reliability">Statistical reliability</a><a href="#analytical-methods">Analytical methods</a><a href="#territorial-coverage">Territorial coverage</a><a href="#data-gaps">Data gaps and implications</a><a href="#limitations">Research limitations</a><a href="#reproducibility">Software and reproducibility</a></nav>
+    </aside>
+    <div class="methodology-body"><section id="study-design">
+        <div class="finding-number">01 · Research scope</div>
+        <h2>Study design and geographical coverage</h2>
+    <div class="research-question">How does the geographic concentration of high schools attended by current NBA and NFL players relate to neighbourhood socioeconomic disadvantage?</div>
+    <p>The study examines the recorded high-school affiliations of players in the 2026 NFL Kickoff Weekend roster and the collected 2026–27 NBA roster snapshot. It is a cross-sectional descriptive geographical study rather than a live roster service or longitudinal assessment.</p>
+    <div class="stat-strip">
+        
+    <div class="stat-card">
+
+        <strong>2,258</strong>
+
+        <small>Original athlete records</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>1,788</strong>
+
+        <small>Mapped athlete records</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>1,307</strong>
+
+        <small>Consolidated school records</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>1,787</strong>
+
+        <small>Tract-matched athletes</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>84,401</strong>
+
+        <small>ACS Census tract records</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>1,287</strong>
+
+        <small>Tracts containing mapped athlete schools</small>
+
+    </div>
+    
+    </div>
+    <p>The comparable tract analysis covers the 50 states and Washington, DC. American Samoa is included separately in the geographical explorer, bringing interactive jurisdiction coverage to 52.</p>
+    <p>Of the 1,788 mapped athletes, 1,787 are assigned to the comparable Census tract geography and 1 is represented through supplementary American Samoa coverage.</p>
+    <p>International and unresolved school affiliations are not assigned fabricated coordinates or neighbourhood socioeconomic values.</p>
+</section><section id="research-design">
+        <div class="finding-number">02 · Geographical unit</div>
+        <h2>Why high-school locations?</h2>
+    <p>The original geographical research concept considered athletes' birthplaces. However, obtaining sufficiently comprehensive and consistent birthplace information across the NBA and NFL proved difficult.</p>
+    <p>Where birthplace records were accessible, they commonly identified cities, states or countries rather than neighbourhood-scale coordinates. Assigning city-level birthplaces to Census tracts would introduce unsupported spatial assumptions.</p>
+    <p>High-school affiliations offered a more feasible geographical alternative because institutions can be matched to geographically referenced school directories and supplementary coordinate sources.</p>
+    <div class="note"><strong>Interpretive boundary:</strong> High schools were selected for data availability and spatial feasibility. Their locations are not established measures of athletes' childhood socioeconomic backgrounds. Specialist athletic programs, selective recruitment, transfers and boarding arrangements further limit this interpretation.</div>
+</section><section id="data-sources">
+        <div class="finding-number">03 · Provenance</div>
+        <h2>Data sources and original producers</h2>
+    <p>The following register documents the principal roster, school-affiliation, geographical and socioeconomic sources recorded during the project. Open each entry to examine its reference period, format, processing and quality considerations.</p>
+    <div class="source-controls">
+        <button type="button" class="button secondary" id="expand-sources">Expand all sources</button>
+        <button type="button" class="button secondary" id="collapse-sources">Collapse all sources</button>
+        <a class="button" href="assets/source_register.csv" download>Download source register</a>
+    </div>
+    <details class="source-item">
+        <summary>NFL player and high-school affiliations <span class="source-producer">· NFL Football Communications</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>NFL Football Communications</span></div>
+                <div><strong>Reference period</strong><span>2026 Kickoff Weekend</span></div>
+                <div><strong>Release or update</strong><span>18 September 2026 (PS7 source notes)</span></div>
+                <div><strong>Original format</strong><span>Excel workbook and HTML report</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Extracted player, team, high-school, city and state records; standardised institutional identifiers.</p>
+            <p><strong>Quality considerations:</strong> 1,735 original athlete records. Recorded affiliations may not capture every school attended.</p>
+            <a class="card-link" href="https://media.nfl.com/football-information/2026/news/state-of-texas--three-south-florida-high-schools-produce-most-nf" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>NBA player roster <span class="source-producer">· ESPN</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>ESPN</span></div>
+                <div><strong>Reference period</strong><span>2026–27 roster snapshot</span></div>
+                <div><strong>Release or update</strong><span>Dynamic source</span></div>
+                <div><strong>Original format</strong><span>API JSON</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Retrieved roster records across NBA teams and reconciled player identifiers.</p>
+            <p><strong>Quality considerations:</strong> 523 original records. Roster membership reflects the collected snapshot rather than a live roster.</p>
+            <a class="card-link" href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>NBA player biographies <span class="source-producer">· National Basketball Association</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>National Basketball Association</span></div>
+                <div><strong>Reference period</strong><span>2026–27 player references</span></div>
+                <div><strong>Release or update</strong><span>Dynamic source</span></div>
+                <div><strong>Original format</strong><span>HTML</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Consulted official player information to verify identities and recover school affiliations.</p>
+            <p><strong>Quality considerations:</strong> Biographies vary in detail and may identify colleges or professional clubs rather than high schools.</p>
+            <a class="card-link" href="https://www.nba.com/players" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>NBA Draft High-School Pathways <span class="source-producer">· Hugging Face contributor dharits3</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>Hugging Face contributor dharits3</span></div>
+                <div><strong>Reference period</strong><span>2016–2026</span></div>
+                <div><strong>Release or update</strong><span>Not established</span></div>
+                <div><strong>Original format</strong><span>Tabular dataset</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Matched player identities to potential high-school affiliations.</p>
+            <p><strong>Quality considerations:</strong> Secondary source; candidate affiliations require corroboration.</p>
+            <a class="card-link" href="https://huggingface.co/datasets/dharits3/nba-draft-high-school-pathways-2016-2026" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Historical NCAA basketball rosters <span class="source-producer">· SportsDataverse</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>SportsDataverse</span></div>
+                <div><strong>Reference period</strong><span>Historical roster records</span></div>
+                <div><strong>Release or update</strong><span>Not established</span></div>
+                <div><strong>Original format</strong><span>Tabular roster files</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Investigated additional high-school affiliations for unresolved NBA records.</p>
+            <p><strong>Quality considerations:</strong> Historical records may be incomplete; name matches require identity verification.</p>
+            <a class="card-link" href="https://github.com/sportsdataverse/ncaa-mbb-hoops-data" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>NCAA college athlete rosters <span class="source-producer">· Hugging Face contributor dharits3</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>Hugging Face contributor dharits3</span></div>
+                <div><strong>Reference period</strong><span>2025–26</span></div>
+                <div><strong>Release or update</strong><span>Not established</span></div>
+                <div><strong>Original format</strong><span>Tabular dataset</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Investigated basketball roster records and candidate institutional affiliations.</p>
+            <p><strong>Quality considerations:</strong> Secondary evidence rather than independently verified school assignments.</p>
+            <a class="card-link" href="https://huggingface.co/datasets/dharits3/ncaa-college-athlete-rosters-2025-26" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Public school geographical locations <span class="source-producer">· National Center for Education Statistics — EDGE</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>National Center for Education Statistics — EDGE</span></div>
+                <div><strong>Reference period</strong><span>2024–25 school year</span></div>
+                <div><strong>Release or update</strong><span>Not established</span></div>
+                <div><strong>Original format</strong><span>ArcGIS feature service</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Matched school names, cities and states to geographically referenced institutional records.</p>
+            <p><strong>Quality considerations:</strong> Contemporary school names, locations and institutional boundaries may differ from historical conditions.</p>
+            <a class="card-link" href="https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Private school geographical locations <span class="source-producer">· National Center for Education Statistics — EDGE</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>National Center for Education Statistics — EDGE</span></div>
+                <div><strong>Reference period</strong><span>2023–24 school year</span></div>
+                <div><strong>Release or update</strong><span>Not established</span></div>
+                <div><strong>Original format</strong><span>ArcGIS feature service</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Investigated private schools and specialist athletic institutions.</p>
+            <p><strong>Quality considerations:</strong> Directory coverage and school identities may vary between reference periods.</p>
+            <a class="card-link" href="https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PRIVATESCH_2324/MapServer/0" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Historical school location directories <span class="source-producer">· National Center for Education Statistics</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>National Center for Education Statistics</span></div>
+                <div><strong>Reference period</strong><span>Multiple historical school-year vintages</span></div>
+                <div><strong>Release or update</strong><span>Multiple releases</span></div>
+                <div><strong>Original format</strong><span>Geographical datasets and feature services</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Investigated institutional identities and locations not resolved through the principal directories.</p>
+            <p><strong>Quality considerations:</strong> Historical locations may not represent current campuses.</p>
+            <a class="card-link" href="https://nces.ed.gov/programs/edge/Geographic/SchoolLocations" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Supplementary geographical verification <span class="source-producer">· OpenStreetMap contributors</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>OpenStreetMap contributors</span></div>
+                <div><strong>Reference period</strong><span>2026 project work</span></div>
+                <div><strong>Release or update</strong><span>Continuously updated</span></div>
+                <div><strong>Original format</strong><span>Overpass API JSON</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Investigated candidate school coordinates and cross-source geographical agreement.</p>
+            <p><strong>Quality considerations:</strong> Volunteer-contributed records vary in completeness and positional accuracy.</p>
+            <a class="card-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Supplementary school geocoding <span class="source-producer">· Geoapify</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>Geoapify</span></div>
+                <div><strong>Reference period</strong><span>2026 project work</span></div>
+                <div><strong>Release or update</strong><span>Dynamic source</span></div>
+                <div><strong>Original format</strong><span>Geocoding API JSON</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Investigated unresolved school locations and geographical candidates.</p>
+            <p><strong>Quality considerations:</strong> Geocoder results require verification; coordinate availability alone does not establish a correct school match.</p>
+            <a class="card-link" href="https://www.geoapify.com/geocoding-api/" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>ACS Census tract socioeconomic estimates <span class="source-producer">· United States Census Bureau</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>United States Census Bureau</span></div>
+                <div><strong>Reference period</strong><span>2020–2024 ACS five-year estimates</span></div>
+                <div><strong>Release or update</strong><span>2024 estimate vintage</span></div>
+                <div><strong>Original format</strong><span>API JSON</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Retrieved poverty, median household income, population and associated margins of error.</p>
+            <p><strong>Quality considerations:</strong> Survey-based estimates contain sampling uncertainty and require reliability assessment.</p>
+            <a class="card-link" href="https://api.census.gov/data/2024/acs/acs5" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>ACS educational attainment <span class="source-producer">· United States Census Bureau</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>United States Census Bureau</span></div>
+                <div><strong>Reference period</strong><span>2020–2024 ACS five-year estimates</span></div>
+                <div><strong>Release or update</strong><span>2024 estimate vintage</span></div>
+                <div><strong>Original format</strong><span>API JSON</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Derived educational disadvantage from high-school-or-higher attainment estimates.</p>
+            <p><strong>Quality considerations:</strong> Measures educational attainment among adults aged 25 or older, not current school performance.</p>
+            <a class="card-link" href="https://api.census.gov/data/2024/acs/acs5/profile" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Census tract analytical boundaries <span class="source-producer">· United States Census Bureau</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>United States Census Bureau</span></div>
+                <div><strong>Reference period</strong><span>2024 TIGER/Line geography</span></div>
+                <div><strong>Release or update</strong><span>2024 vintage</span></div>
+                <div><strong>Original format</strong><span>Shapefile archives</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Constructed Census tract geometries for point-in-polygon spatial joins and land-area calculations.</p>
+            <p><strong>Quality considerations:</strong> Contemporary boundaries may differ from historical neighbourhood geography.</p>
+            <a class="card-link" href="https://www2.census.gov/geo/tiger/TIGER2024/TRACT/" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details><details class="source-item">
+        <summary>Cartographic boundary files <span class="source-producer">· United States Census Bureau</span></summary>
+        <div class="source-detail">
+            <div class="source-metadata">
+                <div><strong>Producer</strong><span>United States Census Bureau</span></div>
+                <div><strong>Reference period</strong><span>2024 cartographic geography</span></div>
+                <div><strong>Release or update</strong><span>2024 vintage</span></div>
+                <div><strong>Original format</strong><span>Shapefile archives</span></div>
+                <div><strong>Retrieval date</strong><span>Exact date not established in consolidated documentation</span></div>
+            </div>
+            <p><strong>Processing:</strong> Prepared generalised geographical boundaries for efficient and readable visualisation.</p>
+            <p><strong>Quality considerations:</strong> Display geometries are not substitutes for full analytical boundaries.</p>
+            <a class="card-link" href="https://www2.census.gov/geo/tiger/GENZ2024/" target="_blank" rel="noopener">Visit source &#8599;</a>
+        </div>
+    </details>
+    <div class="note">
+        <strong>Source documentation:</strong> Reference periods and release dates are distinguished from retrieval dates. Exact retrieval dates and revision timestamps are not established for every source in the consolidated documentation. Supplementary searches produced candidate records; consulting a source does not imply that every candidate was accepted.
+    </div>
+    <p>Automated access to MaxPreps was restricted during earlier source research. It is therefore not represented as a successfully acquired analytical dataset.</p>
+</section><section id="coverage">
+        <div class="finding-number">04 · Data quality</div>
+        <h2>Roster coverage and geographical exclusions</h2>
+    <div class="table-wrap"><table><thead><tr><th>Sport</th><th>Original records</th><th>Mapped</th><th>Unmapped</th><th>Coverage</th></tr></thead><tbody><tr><td>NBA</td><td>523</td><td>273</td><td>250</td><td>52.20%</td></tr><tr><td>NFL</td><td>1,735</td><td>1,515</td><td>220</td><td>87.32%</td></tr></tbody></table></div>
+    <p>The overall mapping coverage is 79.19%. The 470 unmapped records may include unresolved institutional affiliations, unavailable coordinates and schools outside the comparable study geography.</p>
+    <p>Full-roster coverage uses all original athlete records as its denominator. A separate eligible-US-school coverage rate is not reported because eligibility cannot be established consistently for every original record.</p>
+    <p>Unequal mapping coverage, particularly for the NBA, limits direct comparisons between sports. Missing affiliations cannot be assumed to be randomly distributed.</p>
+    <a class="card-link" href="findings.html#mapping-coverage">Explore the coverage analysis &#8594;</a>
+</section><section id="processing">
+        <div class="finding-number">05 · Processing workflow</div>
+        <h2>From athlete records to geographical evidence</h2>
+    <p>The analytical pipeline reuses the documented PS7, PS8 and PS9 outputs, including roster reconciliation, geographical verification, school matching and Census tract integration.</p>
+    <div class="card-grid"><article class="card">
+        <div class="card-icon">01</div>
+        <h3>Roster construction</h3><p>Combined the official NFL high-school records with the collected NBA roster snapshot. Reconciled athlete identities and retained documented institutional affiliations.</p>
+    </article><article class="card">
+        <div class="card-icon">02</div>
+        <h3>School identification</h3><p>Standardised institutional names and geographical identifiers. Investigated school affiliations through roster, biography and school-directory records.</p>
+    </article><article class="card">
+        <div class="card-icon">03</div>
+        <h3>Coordinate matching</h3><p>Matched institutional names, cities and states against NCES geographical directories and supplementary geographical sources.</p>
+    </article><article class="card">
+        <div class="card-icon">04</div>
+        <h3>Cross-source verification</h3><p>Compared available geographical evidence, investigated competing school identities and retained outstanding review classifications.</p>
+    </article><article class="card">
+        <div class="card-icon">05</div>
+        <h3>Institutional consolidation</h3><p>Combined supported aliases and duplicate institutional identities while preserving associated athlete counts. Uncertain identities were not automatically merged.</p>
+    </article><article class="card">
+        <div class="card-icon">06</div>
+        <h3>Spatial joining</h3><p>Constructed school point geometries and joined them spatially to Census tract polygons. Preserved the 11-character GEOID for subsequent ACS integration.</p>
+    </article><article class="card">
+        <div class="card-icon">07</div>
+        <h3>Socioeconomic integration</h3><p>Joined tract estimates and margins of error, calculated socioeconomic indicators and reliability classifications, and aggregated mapped athlete counts.</p>
+    </article><article class="card">
+        <div class="card-icon">08</div>
+        <h3>Geographical analysis</h3><p>Produced tract comparisons, equal-area hexagonal aggregation, urban comparisons, state location quotients and institutional rankings.</p>
+    </article><article class="card">
+        <div class="card-icon">09</div>
+        <h3>Cartographic publication</h3><p>Created nine static maps, national and jurisdiction-level interactive maps, and simplified display geometries for the public-facing website.</p>
+    </article></div>
+    <p>Coordinate recovery, school identification and spatial assignment are distinct procedures. A valid coordinate does not necessarily establish that the correct institution has been identified.</p>
+    <p>Original school coordinates use geographic longitude and latitude in WGS 84. Geometries are transformed to compatible coordinate systems as required by spatial analysis and cartographic presentation.</p>
+</section><section id="indicators">
+        <div class="finding-number">06 · Indicator construction</div>
+        <h2>Measuring neighbourhood socioeconomic conditions</h2>
+    <div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Calculation or Census variable</th><th>Interpretation</th></tr></thead><tbody><tr><td>Poverty rate</td><td>100 × B17001_002E / B17001_001E</td><td>Percentage below the poverty threshold among people for whom poverty status is determined.</td></tr><tr><td>Median household income</td><td>B19013_001E</td><td>Median household income in 2024 inflation-adjusted US dollars.</td></tr><tr><td>Educational disadvantage</td><td>100 − DP02_0067PE</td><td>Percentage of adults aged 25 or older with less than a high-school qualification.</td></tr><tr><td>Population density</td><td>B01003_001E / (ALAND / 1,000,000)</td><td>Residents per square kilometre of land area.</td></tr><tr><td>Athlete concentration</td><td>Count of mapped athlete records</td><td>Number of recorded athlete affiliations within a geographical unit.</td></tr><tr><td>Location quotient</td><td>Jurisdiction athlete share / jurisdiction population share</td><td>Relative athlete representation compared with contemporary population.</td></tr></tbody></table></div>
+    <p>The ACS indicators describe Census tract populations and households. Educational disadvantage refers to adult educational attainment, not the educational quality or graduation rate of the mapped institution.</p>
+    <p>Population density is calculated using land area rather than total area including water. Athlete concentration represents observed mapped affiliations rather than institutional or neighbourhood success probabilities.</p>
+</section><section id="reliability">
+        <div class="finding-number">07 · Statistical reliability</div>
+        <h2>Understanding uncertainty in Census estimates</h2>
+    <p>The American Community Survey provides sample-based estimates with margins of error corresponding to a 90% confidence level. Standard errors and coefficients of variation are used to assess the relative uncertainty of the socioeconomic estimates.</p>
+    <div class="formula-panel">
+        <strong>Standard error = Margin of error / 1.645</strong>
+        <strong>CV (%) = 100 × Standard error / Estimate</strong>
+        <p>Coefficients of variation are expressed as percentages. The CV is undefined when an appropriate positive denominator is unavailable.</p>
+    </div>
+    <p>Poverty-rate uncertainty is derived using the underlying ACS numerator and denominator margins of error. Income and educational attainment use their corresponding published uncertainty measures. Density uncertainty is derived from population-estimate uncertainty and land area.</p>
+    <div class="table-wrap"><table><thead><tr><th>Reliability classification</th><th>Analytical and cartographic treatment</th></tr></thead><tbody><tr><td>CV below 40%</td><td>Eligible for the principal reliable-estimate comparisons.</td></tr><tr><td>CV of 40% or higher</td><td>High sampling uncertainty; separately symbolised and excluded from reliable-estimate comparisons.</td></tr><tr><td>CV unavailable or undefined</td><td>Reliability cannot be evaluated; retained as a distinct classification.</td></tr><tr><td>Missing estimate</td><td>No usable socioeconomic estimate; distinguished from a genuine zero.</td></tr><tr><td>Territorial data unavailable</td><td>Comparable ACS indicator unavailable; no socioeconomic value is imputed.</td></tr></tbody></table></div>
+    <p>The 40% threshold is the analytical and cartographic reliability rule used in this project. It does not establish that all estimates below the threshold are free from meaningful sampling uncertainty.</p>
+    <p>Missing estimates, unavailable reliability measures and high-CV estimates are distinguished in the geographical visualisations rather than being assigned zero values.</p>
+    <a class="supporting-map" href="maps.html#map-1">
+        <img src="assets/map_previews/Static_Map_1_Poverty.webp" alt="The geography of neighbourhood poverty" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 1</div>
+        <strong>The geography of neighbourhood poverty</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="analytical-methods">
+        <div class="finding-number">08 · Analytical methods</div>
+        <h2>Geographical comparisons and aggregation</h2>
+    <div class="table-wrap"><table><thead><tr><th>Analytical decision</th><th>Definition and rationale</th></tr></thead><tbody><tr><td>Athlete records</td><td>One recorded school affiliation per mapped athlete. Athlete-weighted counts describe observed affiliations.</td></tr><tr><td>Institutional records</td><td>School-weighted summaries describe the environments of recorded institutions. Consolidation does not guarantee that every campus identity is fully resolved.</td></tr><tr><td>Census tracts</td><td>Unique tract-weighted comparisons give each eligible tract equal weight, irrespective of population or athlete count.</td></tr><tr><td>Comparison group</td><td>Other eligible Census tracts, not a matched sample of schools without professional athletes.</td></tr><tr><td>Joint disadvantage</td><td>National terciles of poverty and educational disadvantage among eligible land-based tracts.</td></tr><tr><td>Urban comparisons</td><td>Consistently sized study windows around six selected urban areas, rather than official metropolitan boundaries.</td></tr><tr><td>Hexagonal aggregation</td><td>Equal-area spatial cells identify concentrations independently of administrative boundaries. Counts are not population-adjusted rates.</td></tr><tr><td>Location quotients</td><td>Athlete shares divided by contemporary population shares. Not historical enrolment-adjusted production rates.</td></tr><tr><td>Geographical sensitivity</td><td>School-level comparisons with and without outstanding review flags assess sensitivity to geographical matching uncertainty.</td></tr><tr><td>Display geometries</td><td>Generalised boundaries improve map readability and performance without replacing the analytical spatial joins.</td></tr></tbody></table></div>
+    <p>The national tract comparison includes 1,287 occupied and 83,114 other ACS tracts before indicator-specific eligibility restrictions. Reliable-estimate sample sizes differ between indicators.</p>
+    <p>National comparisons, local study areas, institutional rankings and population-adjusted state comparisons offer complementary perspectives. Their different units and denominators must not be treated as interchangeable.</p>
+    <a class="card-link" href="findings.html">Explore the analytical findings &#8594;</a>
+</section><section id="territorial-coverage">
+        <div class="finding-number">09 · Geographical coverage</div>
+        <h2>American Samoa and comparable tract geography</h2>
+    <p>American Samoa is represented in the interactive atlas through the mapped affiliation of Frankie Luvu with Tafuna High School.</p>
+    <p>Comparable 2020–2024 ACS tract socioeconomic estimates are unavailable for American Samoa. Its mapped school and athlete information is therefore retained separately without assigning fabricated socioeconomic values.</p>
+    <p>American Samoa is excluded from the comparable tract-based socioeconomic comparisons and state location-quotient rankings.</p>
+    <a class="button" href="states/state_60.html" target="_blank" rel="noopener">Explore American Samoa &#8599;</a>
+</section><section id="data-gaps">
+        <div class="finding-number">10 · Data completeness</div>
+        <h2>Data gaps and their analytical implications</h2>
+    <p>The study combines multiple geographical and socioeconomic datasets, but important information remains unavailable, incomplete or insufficiently precise. These gaps determine which research questions can be answered reliably.</p>
+
+    <div class="stat-strip">
+        
+    <div class="stat-card">
+
+        <strong>470</strong>
+
+        <small>Unmapped athlete records</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>20.8%</strong>
+
+        <small>Original records not mapped</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>35.12 pp</strong>
+
+        <small>Mapping coverage gap between sports</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>16</strong>
+
+        <small>Documented data gaps</small>
+
+    </div>
+    
+    </div>
+
+    <div class="table-wrap"><table><thead><tr><th>Data gap</th><th>Nature of gap</th><th>Analytical implication</th><th>Treatment</th></tr></thead><tbody><tr><td><strong>Birthplace information</strong></td><td>Incomplete, inconsistent and generally insufficiently precise for tract-level analysis.</td><td>Prevents reliable neighbourhood-level analysis of athletes&#x27; birthplaces.</td><td>Use recorded high-school locations as an alternative geographical unit.</td></tr><tr><td><strong>High-school affiliations and coordinates</strong></td><td>470 original athlete records remain unmapped, including unresolved affiliations, locations and potentially out-of-scope institutions.</td><td>Observed geographical distributions may be affected by non-random missingness.</td><td>Retain unmapped records in coverage calculations; do not fabricate coordinates.</td></tr><tr><td><strong>Unequal sport-specific coverage</strong></td><td>NBA: 52.20%; NFL: 87.32%.</td><td>Differences between sports may partly reflect unequal data availability rather than genuine geographical differences.</td><td>Report coverage separately and qualify cross-sport comparisons.</td></tr><tr><td><strong>Historical residential addresses</strong></td><td>Athletes&#x27; childhood and adolescent residential histories are unavailable.</td><td>School neighbourhood characteristics cannot establish personal socioeconomic backgrounds.</td><td>Restrict interpretation to institutional geography.</td></tr><tr><td><strong>Individual socioeconomic characteristics</strong></td><td>Household income, parental education, family poverty status and other individual-level socioeconomic measures are unavailable.</td><td>Prevents direct assessment of athletes&#x27; socioeconomic backgrounds.</td><td>Use Census tract indicators exclusively as contextual measures.</td></tr><tr><td><strong>Complete school attendance histories</strong></td><td>The dataset retains one recorded high-school affiliation per mapped athlete.</td><td>Transfers, earlier schools and changes in developmental environments cannot be fully reconstructed.</td><td>Acknowledge incomplete educational and sporting pathways.</td></tr><tr><td><strong>Specialist athletic program characteristics</strong></td><td>No systematic dataset of recruitment practices, admission criteria, boarding status, scholarships or training resources.</td><td>Cannot distinguish locally developed talent from selectively recruited athletes.</td><td>Interpret exceptional institutional concentrations cautiously.</td></tr><tr><td><strong>Historical school enrolment and sports participation</strong></td><td>Historical enrolment, team participation and eligible athlete populations are unavailable.</td><td>Prevents calculation of institutional athlete-production rates and individual probabilities.</td><td>Report observed athlete counts, shares and contextual population-adjusted ratios.</td></tr><tr><td><strong>Historical neighbourhood conditions</strong></td><td>Contemporary ACS estimates do not necessarily correspond to athletes&#x27; years of high-school attendance.</td><td>Socioeconomic conditions during actual attendance may differ from mapped conditions.</td><td>Treat the analysis as contemporary geographical context rather than historical exposure.</td></tr><tr><td><strong>Institutional identity and coordinate uncertainty</strong></td><td>Some school records retain outstanding geographical or institutional review flags.</td><td>Incorrect campus identification could affect spatial assignments and socioeconomic comparisons.</td><td>Preserve review classifications and conduct sensitivity analysis.</td></tr><tr><td><strong>Missing Census estimates</strong></td><td>Some Census tracts lack usable socioeconomic estimates.</td><td>Incomplete indicator coverage limits neighbourhood comparisons.</td><td>Symbolise missing estimates separately and exclude them from relevant numerical comparisons.</td></tr><tr><td><strong>Statistically unreliable Census estimates</strong></td><td>Some ACS estimates have coefficients of variation of 40% or higher, or unavailable reliability measures.</td><td>Indicator-specific exclusions may change the composition of comparison groups.</td><td>Retain distinct reliability classifications and report eligible sample sizes.</td></tr><tr><td><strong>American Samoa socioeconomic coverage</strong></td><td>Comparable 2020–2024 ACS tract socioeconomic estimates are unavailable.</td><td>The mapped territorial athlete cannot be included in equivalent socioeconomic comparisons.</td><td>Retain geographical coverage without imputing socioeconomic values.</td></tr><tr><td><strong>Eligible-US-school population</strong></td><td>Domestic school eligibility cannot be established consistently for every original athlete record.</td><td>A definitive mapping rate restricted to eligible US school affiliations cannot be calculated.</td><td>Report full-roster mapping coverage and disclose denominator limitations.</td></tr><tr><td><strong>School-level comparison population</strong></td><td>A matched analytical comparison group of schools without professional athlete affiliations was not constructed.</td><td>Cannot isolate institutional characteristics associated with professional sporting outcomes.</td><td>Use other eligible Census tracts as a descriptive contextual benchmark.</td></tr><tr><td><strong>Source retrieval and revision timestamps</strong></td><td>Exact retrieval dates and revision timestamps are not established for every source.</td><td>Limits precise reconstruction of certain dynamic source snapshots.</td><td>Preserve known reference periods and disclose undocumented timestamps.</td></tr></tbody></table></div>
+
+    <div class="note">
+        <strong>Why these gaps matter:</strong> Missing data and unequal coverage may affect the geographical and socioeconomic patterns observed. Statistical reliability filtering addresses sampling uncertainty but cannot resolve missing athlete records, recruitment bias or unavailable individual socioeconomic characteristics.
+    </div>
+
+    <a class="button secondary" href="assets/data_gaps_register.csv" download>Download data gaps register</a>
+</section><section id="limitations">
+        <div class="finding-number">11 · Critical interpretation</div>
+        <h2>Research limitations</h2>
+    <p>The following limitations define the boundaries of the study's conclusions. They are particularly important when interpreting geographically concentrated specialist institutions or comparing NBA and NFL representation.</p>
+    <div class="card-grid"><article class="card"><h3>Birthplace data accessibility</h3><p>Obtaining sufficiently comprehensive, consistent and geographically precise birthplace information across current NBA and NFL athletes proved difficult. Available city-level birthplaces cannot reliably be assigned to individual Census tracts. No exact birthplace coverage rate was established.</p></article><article class="card"><h3>Institutional rather than residential geography</h3><p>A school&#x27;s neighbourhood does not establish where its students live, grew up or experienced socioeconomic disadvantage.</p></article><article class="card"><h3>Specialist athletic programs</h3><p>Institutions such as IMG Academy and Montverde Academy illustrate the importance of selective recruitment, specialist training and geographical mobility. Their concentrations may reflect recruitment of already talented athletes rather than local talent development.</p></article><article class="card"><h3>School transfers and boarding arrangements</h3><p>Athletes may attend multiple institutions, commute across neighbourhoods or relocate nationally and internationally. One recorded school cannot reconstruct an entire educational pathway.</p></article><article class="card"><h3>Temporal mismatch</h3><p>Contemporary school directories and 2020–2024 ACS estimates do not necessarily describe conditions during athletes&#x27; actual high-school attendance.</p></article><article class="card"><h3>Differential mapping coverage</h3><p>NBA and NFL mapping coverage differs substantially. Missingness may be associated with geography, school type or international pathways and cannot be assumed random.</p></article><article class="card"><h3>Institutional and positional uncertainty</h3><p>Some geographical matches and school identities require further verification. A successful coordinate match does not automatically establish institutional identity.</p></article><article class="card"><h3>Census sampling uncertainty</h3><p>ACS estimates are survey-based. The CV threshold limits particularly uncertain estimates but does not eliminate sampling error.</p></article><article class="card"><h3>Geographical aggregation</h3><p>Findings may vary with neighbourhood boundaries, spatial scale and aggregation decisions. Tract characteristics cannot be assigned directly to individuals.</p></article><article class="card"><h3>Missing school-enrolment denominators</h3><p>Historical enrolment, sport participation and eligible athlete populations are unavailable in the analytical dataset. Counts cannot establish the probability of becoming a professional athlete.</p></article><article class="card"><h3>Comparison-group limitations</h3><p>Other eligible Census tracts are not a matched comparison group of all high schools. The analysis cannot isolate the effects of school or neighbourhood characteristics.</p></article><article class="card"><h3>Causal interpretation</h3><p>The cross-sectional descriptive design cannot establish causal relationships between neighbourhood disadvantage, institutional resources and professional sporting outcomes.</p></article></div>
+    <div class="note"><strong>Central distinction:</strong> Where athletes originate, where they develop and where they attend school are related but different geographical processes. The dataset identifies recorded institutional affiliations, not complete developmental or residential histories.</div>
+</section><section id="reproducibility">
+        <div class="finding-number">12 · Reproducibility</div>
+        <h2>Software, analytical outputs and publication</h2>
+    <p>The analytical workflow uses Python, Pandas, NumPy, GeoPandas, Shapely and Matplotlib. Interactive geographical visualisations use Folium and Leaflet with customised HTML, CSS and JavaScript interfaces.</p>
+    <p>Analytical datasets retain Census tract identifiers and school-level counts, while simplified display layers improve interactive map performance. Persistent data caches and independently generated jurisdiction pages reduce redundant geographical processing.</p>
+    <p>Available basemap services include CARTO, OpenStreetMap and configured MapTiler layers. Basemap imagery is contextual and is not the source of the socioeconomic indicators. Provider attribution is retained within the maps.</p>
+    <p>The accompanying Command Line GIS notebook documents the processing workflow, data validation, geographical calculations and publication procedures.</p>
+    <h3>Download analytical tables</h3>
+    <p>The following tables reproduce the principal numerical summaries used in the research findings page.</p>
+    <div class="download-list">
+<p><a href="assets/national_socioeconomic_comparisons.csv" download>National socioeconomic comparisons &#8595;</a></p><p><a href="assets/joint_disadvantage_comparison.csv" download>Joint disadvantage comparison &#8595;</a></p><p><a href="assets/urban_socioeconomic_comparisons.csv" download>Urban socioeconomic comparisons &#8595;</a></p><p><a href="assets/institutional_density_comparison.csv" download>Institutional density comparison &#8595;</a></p><p><a href="assets/leading_institutions.csv" download>Leading institutions &#8595;</a></p><p><a href="assets/state_representation_rankings.csv" download>State representation rankings &#8595;</a></p><p><a href="assets/sport_mapping_coverage.csv" download>Sport mapping coverage &#8595;</a></p><p><a href="assets/school_matching_sensitivity.csv" download>School matching sensitivity &#8595;</a></p>
+    </div>
+    <div class="feature-panel">
+        <div class="eyebrow">Research transparency</div>
+        <h3>Explore the evidence. Understand its limits.</h3>
+        <p>The geographical visualisations and analytical comparisons are intended to support informed exploration rather than unsupported causal conclusions about professional sporting success.</p>
+        <div class="actions">
+            <a class="button light" href="findings.html">Research findings</a>
+            <a class="button outline" href="explore.html">Interactive atlas</a>
+        </div>
+    </div>
+</section></div>
+</div>
+
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+
+                <div class="footer-title">
+                    Professional Athlete Atlas
+                </div>
+
+                Ghazi Shoaib Ahmed<br>
+                Command Line GIS · Rutgers University<br>
+                2026
+
+            </div>
+
+            <div>
+
+                2026 professional athlete roster snapshots<br>
+                2020–2024 ACS five-year estimates<br>
+
+                <a href="methodology.html">
+                    Data, methods and limitations
+                </a>
+
+            </div>
+
+            <div>
+
+                <a href="explore.html">
+                    Interactive atlas
+                </a><br>
+
+                <a href="maps.html">
+                    Static map gallery
+                </a><br>
+
+                <a href="findings.html">
+                    Research findings
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    
+<script>
+document.getElementById("expand-sources").addEventListener("click", () => {
+    document.querySelectorAll(".source-item").forEach(item => item.open = true);
+});
+document.getElementById("collapse-sources").addEventListener("click", () => {
+    document.querySelectorAll(".source-item").forEach(item => item.open = false);
+});
+</script>
+
+
+</body>
+</html>

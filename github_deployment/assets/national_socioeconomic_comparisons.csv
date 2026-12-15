@@ -1,0 +1,5 @@
+Indicator,Field,Format,School_Tracts_N,Other_Tracts_N,School_Tracts_Median,Other_Tracts_Median,Difference
+Poverty rate,Poverty_Pct,percentage,817,58509,11.896288764616166,13.103110457996571,-1.2068216933804052
+Median household income,Median_Income,currency,1254,79868,85591.5,77551.5,8040.0
+Educational disadvantage,Education_Pct,percentage,776,55918,9.799999999999997,11.400000000000006,-1.6000000000000085
+Population density,Population_Density,density,1284,82104,822.3176862434836,877.3893476106307,-55.071661367147044

@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Research findings | Professional Athlete Atlas</title>
+
+    <meta name="description"
+          content="Professional athlete school geography, socioeconomic disadvantage and institutional concentration.">
+
+    <meta name="theme-color"
+          content="#172D3B">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link rel="stylesheet"
+          href="assets/atlas.css">
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <a class="brand" href="index.html">
+
+                <span class="brand-mark">
+                    
+<svg viewBox="0 0 32 32"
+     fill="none"
+     aria-hidden="true">
+
+    <circle cx="16" cy="16" r="12"
+            stroke="currentColor"
+            stroke-width="1.5"/>
+
+    <ellipse cx="16" cy="16"
+             rx="6" ry="12"
+             stroke="currentColor"
+             stroke-width="1.2"/>
+
+    <path d="M4 16h24 M7 9h18 M7 23h18"
+          stroke="currentColor"
+          stroke-width="1.2"/>
+
+    <circle cx="22" cy="10" r="3"
+            fill="#C49B52"
+            stroke="#172D3B"
+            stroke-width="1"/>
+
+</svg>
+
+                </span>
+
+                <span>
+                    Professional Athlete Atlas
+                    <small>Sport · Geography · Opportunity</small>
+                </span>
+
+            </a>
+
+            <nav class="site-nav"
+                 aria-label="Main navigation">
+
+                <a href="index.html" class="">Overview</a><a href="explore.html" class="">Interactive atlas</a><a href="maps.html" class="">Map gallery</a><a href="findings.html" class="active" aria-current=page>Findings</a><a href="methodology.html" class="">Data &amp; methods</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+
+        
+
+<style>
+.findings-hero {background:linear-gradient(120deg,#10232F,#264C50);color:white}
+.findings-hero .eyebrow {color:#A0D6C7}
+.findings-hero h1 {font-size:clamp(35px,4.5vw,60px);max-width:1000px}
+.findings-hero p {color:#D2E0E2;font-size:17px;max-width:850px}
+.findings-layout {display:grid;grid-template-columns:210px minmax(0,1fr);gap:35px;align-items:start}
+.findings-nav {position:sticky;top:110px;border-right:1px solid var(--border);padding-right:18px;max-height:75vh;overflow-y:auto}
+.findings-nav a {display:block;padding:8px 0;color:var(--muted);font-size:12px;text-decoration:none;line-height:1.5}
+.findings-nav a:hover {color:var(--teal)}
+.findings-body {min-width:0}
+.findings-body section {padding:32px 0;border-bottom:1px solid var(--border);scroll-margin-top:110px}
+.findings-body section:first-child {padding-top:0}
+.findings-body h2 {font-size:clamp(25px,2.8vw,36px)}
+.findings-body .card-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.findings-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.findings-summary .stat-card {border-top:3px solid var(--teal);padding:15px}
+.findings-summary .stat-card strong {font-size:clamp(18px,2vw,30px)}
+.comparison-label {display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;margin:12px 0 5px}
+.comparison-label span {color:var(--muted)}
+.comparison-label strong {white-space:nowrap;font-variant-numeric:tabular-nums}
+.comparison-track {height:12px;background:#E6ECE9;border-radius:4px;overflow:hidden}
+.comparison-fill {height:100%;border-radius:4px}
+.comparison-difference {border-top:1px solid var(--border);margin-top:18px;padding-top:10px;font-size:12px;font-weight:600;color:var(--teal)}
+.diverging-track {position:relative;height:15px;min-width:100px;background:#EFF2EF;border-radius:3px}
+.zero-line {position:absolute;left:50%;top:0;bottom:0;width:1px;background:#637676;z-index:2}
+.diverging-fill {position:absolute;top:2px;bottom:2px;border-radius:3px}
+.supporting-map {display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:center;margin:24px 0;padding:14px;border:1px solid var(--border);background:white;border-radius:11px;text-decoration:none}
+.supporting-map img {width:100%;height:105px;object-fit:contain;background:#F5F7F4;border-radius:5px}
+.supporting-map strong {display:block;font-family:Manrope,Arial,sans-serif;color:var(--navy);font-size:16px}
+.supporting-map small {display:block;margin-top:5px;color:var(--teal)}
+.interpretation-panel {padding:24px;background:#F2EEE4;border-left:4px solid #C49B52;border-radius:0 10px 10px 0;margin:24px 0}
+.interpretation-panel p:last-child {margin-bottom:0}
+.coverage-value {font-family:Manrope,Arial,sans-serif;font-size:42px;font-weight:800;color:var(--navy);margin:10px 0}
+.analysis-details {margin:20px 0;padding:18px;border:1px solid var(--border);background:white;border-radius:10px}
+.analysis-details summary {cursor:pointer;font-weight:700;color:var(--navy)}
+@media(max-width:1050px){
+    .findings-layout {grid-template-columns:minmax(0,1fr);gap:25px}
+    .findings-nav {position:relative;top:0;border:1px solid var(--border);padding:18px;background:white;border-radius:10px;columns:2;max-height:none}
+    .findings-nav h3 {column-span:all}
+}
+@media(max-width:650px){
+    .findings-body .card-grid,.findings-summary,.supporting-map {grid-template-columns:minmax(0,1fr)}
+    .findings-nav {columns:1}
+    .supporting-map img {height:170px}
+}
+</style>
+
+<section class="findings-hero"><div class="container">
+    <div class="eyebrow">Research findings · 2026</div>
+    <h1>What does the geography of professional sport reveal?</h1>
+    <p>Exploring high-school affiliations, neighbourhood socioeconomic conditions and the geographical concentration of NBA and NFL athletes.</p>
+    <div class="actions"><a class="button light" href="#national-comparisons">Explore the evidence</a>
+    <a class="button outline" href="explore.html">Investigate the interactive atlas</a></div>
+</div></section>
+<div class="container findings-layout">
+    <aside class="findings-nav"><h3>On this page</h3>
+        <nav aria-label="Research findings contents"><a href="#central-finding">Central finding</a><a href="#why-high-schools">Why high-school locations?</a><a href="#national-comparisons">National socioeconomic comparisons</a><a href="#joint-disadvantage">Multidimensional disadvantage</a><a href="#local-geography">Local geographical variation</a><a href="#population-density">Population density</a><a href="#sport-geography">NBA and NFL geography</a><a href="#state-representation">State representation</a><a href="#specialist-institutions">Specialist athletic institutions</a><a href="#mapping-coverage">Mapping coverage</a><a href="#sensitivity">Sensitivity analysis</a><a href="#interpretation">Limitations and conclusion</a></nav>
+    </aside>
+    <div class="findings-body"><section id="central-finding">
+        <div class="finding-number">Central finding</div>
+        <h2>Athlete-associated schools are not uniformly concentrated in disadvantaged neighbourhoods.</h2>
+    <div class="research-question">How does the geographic concentration of high schools attended by current NBA and NFL players relate to neighbourhood socioeconomic disadvantage?</div>
+    <p>National comparisons reveal lower median poverty and educational disadvantage, together with higher median household income, among eligible tracts containing mapped athlete-associated schools. Local variation and institutional concentration complicate this overall pattern.</p>
+    <div class="findings-summary">
+        
+    <div class="stat-card">
+
+        <strong>-1.21 pp</strong>
+
+        <small>Median poverty difference</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>-1.60 pp</strong>
+
+        <small>Educational disadvantage difference</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong>+$8,040</strong>
+
+        <small>Median household income difference</small>
+
+    </div>
+    
+    </div>
+    <p class="muted">Differences compare eligible tracts containing mapped athlete-associated schools with other eligible tracts. These are descriptive associations, not causal estimates or measures of individual socioeconomic circumstances.</p>
+</section><section id="why-high-schools">
+        <div class="finding-number">Research design</div>
+        <h2>Why high-school locations rather than birthplaces?</h2>
+    <p>The original research concept considered athletes' places of birth. However, obtaining sufficiently comprehensive, consistent and geographically precise birthplace information across current NBA and NFL players proved challenging.</p>
+    <div class="card-grid">
+        <article class="card"><h3>Data availability</h3><p>Birthplace records exist but are not consistently accessible across players and sources. Building a comparable dataset across both sports would require additional record-level collection and verification.</p></article>
+        <article class="card"><h3>Spatial precision</h3><p>Available birthplace records commonly identify cities, states or countries. Assigning these broad locations to individual Census tracts would introduce unsupported geographical assumptions.</p></article>
+        <article class="card"><h3>Institutional geography</h3><p>High schools provide identifiable locations that can be matched to geographical directories and coordinates, making neighbourhood-scale comparisons more feasible.</p></article>
+        <article class="card"><h3>Developmental context</h3><p>Schools may provide coaching, facilities, organised competition and recruitment exposure, offering a meaningful but incomplete institutional perspective.</p></article>
+    </div>
+    <div class="interpretation-panel"><h3>A necessary distinction</h3>
+        <p>High schools were selected primarily because of data availability and geographical precision, not because they are necessarily better measures of childhood socioeconomic conditions.</p>
+        <p>Neither birthplace nor school location establishes where an athlete spent their formative years. No exact birthplace coverage rate was established for the original roster population.</p>
+    </div>
+</section><section id="national-comparisons">
+        <div class="finding-number">Finding 01</div>
+        <h2>National socioeconomic comparisons</h2>
+    <p>The national analysis compares unique Census tracts containing mapped athlete-associated schools with other eligible Census tracts.</p>
+    <div class="card-grid"><article class="card"><h3>Poverty rate</h3><div class="comparison-label"><span>Tracts with athlete schools</span>
+        <strong>11.90%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:78.95%;background:#287D70"></div></div><div class="comparison-label"><span>Other eligible tracts</span>
+        <strong>13.10%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:86.96%;background:#9AAEB2"></div></div><div class="comparison-difference">Difference: -1.21 pp</div></article><article class="card"><h3>Median household income</h3><div class="comparison-label"><span>Tracts with athlete schools</span>
+        <strong>$85,592</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:86.96%;background:#287D70"></div></div><div class="comparison-label"><span>Other eligible tracts</span>
+        <strong>$77,552</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:78.79%;background:#9AAEB2"></div></div><div class="comparison-difference">Difference: +$8,040</div></article><article class="card"><h3>Educational disadvantage</h3><div class="comparison-label"><span>Tracts with athlete schools</span>
+        <strong>9.80%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:74.75%;background:#287D70"></div></div><div class="comparison-label"><span>Other eligible tracts</span>
+        <strong>11.40%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:86.96%;background:#9AAEB2"></div></div><div class="comparison-difference">Difference: -1.60 pp</div></article><article class="card"><h3>Population density (residents/km²)</h3><div class="comparison-label"><span>Tracts with athlete schools</span>
+        <strong>822.3</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:81.50%;background:#287D70"></div></div><div class="comparison-label"><span>Other eligible tracts</span>
+        <strong>877.4</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:86.96%;background:#9AAEB2"></div></div><div class="comparison-difference">Difference: -55.1 residents/km²</div></article></div>
+    <details class="analysis-details" open><summary>Complete national comparison statistics</summary><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Tracts with athlete schools</th><th>Other eligible tracts</th><th>Difference</th></tr></thead><tbody><tr><td>Poverty rate</td><td><strong>11.90%</strong><br><small>n = 817</small></td><td>13.10%<br><small>n = 58,509</small></td><td>-1.21 pp</td></tr><tr><td>Median household income</td><td><strong>$85,592</strong><br><small>n = 1,254</small></td><td>$77,552<br><small>n = 79,868</small></td><td>+$8,040</td></tr><tr><td>Educational disadvantage</td><td><strong>9.80%</strong><br><small>n = 776</small></td><td>11.40%<br><small>n = 55,918</small></td><td>-1.60 pp</td></tr><tr><td>Population density (residents/km²)</td><td><strong>822.3</strong><br><small>n = 1,284</small></td><td>877.4<br><small>n = 82,104</small></td><td>-55.1 residents/km²</td></tr></tbody></table></div></details>
+    <p>Only estimates with coefficients of variation below 40% are included. Each tract contributes equally to its group's median, irrespective of population or athlete counts.</p>
+    <p>The reference group comprises other eligible tracts, not a matched sample of all American high schools. These comparisons therefore describe neighbourhood distributions rather than school success rates.</p>
+    <a class="supporting-map" href="maps.html#map-1">
+        <img src="assets/map_previews/Static_Map_1_Poverty.webp" alt="The geography of neighbourhood poverty" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 1</div>
+        <strong>The geography of neighbourhood poverty</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="joint-disadvantage">
+        <div class="finding-number">Finding 02</div>
+        <h2>Multiple dimensions of disadvantage reinforce the national pattern.</h2>
+    <p>Poverty and educational disadvantage capture distinct socioeconomic conditions. Combining them identifies neighbourhoods classified high on both indicators.</p>
+    <article class="card"><h3>Share classified high on both indicators</h3><div class="comparison-label"><span>Tracts with athlete schools</span>
+        <strong>15.19%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:60.75%;background:#287D70"></div></div><div class="comparison-label"><span>Other eligible tracts</span>
+        <strong>19.53%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:78.11%;background:#9AAEB2"></div></div><div class="comparison-difference">Difference: -4.34 percentage points</div></article>
+    <p>High combined disadvantage occurs in 89 of 586 eligible athlete-associated tracts, compared with 8,682 of 44,458 other eligible tracts.</p>
+    <p>The original bivariate analysis uses national tercile classifications among eligible land-based tracts. The result provides further descriptive evidence against a simple concentration of athlete-associated schools in the most disadvantaged neighbourhoods.</p>
+    <a class="supporting-map" href="maps.html#map-4">
+        <img src="assets/map_previews/Static_Map_4_Bivariate_Disadvantage.webp" alt="Mapping multiple dimensions of disadvantage" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 4</div>
+        <strong>Mapping multiple dimensions of disadvantage</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="local-geography">
+        <div class="finding-number">Finding 03</div>
+        <h2>Local geography changes the interpretation.</h2>
+    <p>Six consistently sized urban study areas compare median poverty and educational disadvantage between eligible athlete-associated tracts and other local tracts.</p>
+    <div class="table-wrap"><table><thead><tr><th>Urban area</th><th>Poverty difference</th><th>Educational disadvantage difference</th></tr></thead><tbody><tr><td>Atlanta</td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:49.6%;width:0.4%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-0.08 pp</strong></td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:38.0%;width:12.0%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-2.40 pp</strong></td></tr><tr><td>Dallas–Fort Worth</td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:29.6%;width:20.4%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-4.08 pp</strong></td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:22.0%;width:28.0%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-5.60 pp</strong></td></tr><tr><td>Los Angeles</td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:23.05%;width:26.95%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-5.39 pp</strong></td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:35.5%;width:14.5%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-2.90 pp</strong></td></tr><tr><td>Miami</td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:50%;width:25.0%;background:#AE535B"></span>
+        </div><strong style="color:#AE535B;white-space:nowrap">+5.00 pp</strong></td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:43.75%;width:6.25%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-1.25 pp</strong></td></tr><tr><td>Chicago</td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:22.25%;width:27.75%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-5.55 pp</strong></td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:27.25%;width:22.75%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-4.55 pp</strong></td></tr><tr><td>New York–Northern NJ</td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:6.050000000000004%;width:43.949999999999996%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-8.79 pp</strong></td><td><div class="diverging-track"><span class="zero-line"></span>
+        <span class="diverging-fill" style="left:4.25%;width:45.75%;background:#287D70"></span>
+        </div><strong style="color:#287D70;white-space:nowrap">-9.15 pp</strong></td></tr></tbody></table></div>
+    <p class="muted">Negative values indicate lower median disadvantage among athlete-associated tracts; positive values indicate higher disadvantage. Differences are in percentage points. These are selected geographical windows, not official metropolitan boundaries.</p>
+    <div class="interpretation-panel"><h3>Miami is an important exception.</h3>
+        <p>Eligible athlete-associated tracts in the Miami study area exhibit median poverty five percentage points higher than other eligible local tracts. Educational disadvantage nevertheless remains lower.</p>
+    </div>
+    <p>All six selected areas exhibit lower median educational disadvantage. Atlanta's poverty difference is negligible, while four areas exhibit more substantial negative differences. The results illustrate why national patterns should not be treated as universal.</p>
+    <a class="supporting-map" href="maps.html#map-8">
+        <img src="assets/map_previews/Static_Map_8_Metropolitan_Comparisons.webp" alt="Neighbourhood differences across urban areas" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 8</div>
+        <strong>Neighbourhood differences across urban areas</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="population-density">
+        <div class="finding-number">Finding 04</div>
+        <h2>Schools associated with more athletes occupy denser neighbourhoods.</h2>
+    <div class="feature-panel"><div class="eyebrow">Observed population-density difference</div>
+        <div class="feature-value">+46.5%</div>
+        <p>Difference in median population density between eligible schools associated with at least five athletes and those associated with one athlete.</p></div>
+    <article class="card"><h3>Median residents per square kilometre</h3><div class="comparison-label"><span>Five or more athletes</span>
+        <strong>1,169.7</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:86.96%;background:#287D70"></div></div><div class="comparison-label"><span>One athlete</span>
+        <strong>798.2</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:59.34%;background:#9AAEB2"></div></div></article>
+    <p>Eligible records: 20 schools with five or more athletes and 1,030 schools with one athlete.</p>
+    <p>Population density may coincide with larger institutions, sporting networks and access to competitions. These potential explanations are not directly measured. The association does not establish that population density causes greater athlete representation.</p>
+    <a class="supporting-map" href="maps.html#map-3">
+        <img src="assets/map_previews/Static_Map_3_Population_Density.webp" alt="Population density and sporting concentration" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 3</div>
+        <strong>Population density and sporting concentration</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="sport-geography">
+        <div class="finding-number">Finding 05</div>
+        <h2>NBA and NFL affiliations exhibit different geographical patterns.</h2>
+    <div class="card-grid">
+        
+    <div class="stat-card">
+
+        <strong style="color:#2166AC;">273</strong>
+
+        <small>Mapped NBA athletes</small>
+
+    </div>
+    
+        
+    <div class="stat-card">
+
+        <strong style="color:#287D70;">1,515</strong>
+
+        <small>Mapped NFL athletes</small>
+
+    </div>
+    
+    </div>
+    <p>National distributions, state representation and equal-area spatial aggregation provide complementary comparisons between the two sports.</p>
+    <article class="card"><h3>Concentration among eight leading institutions</h3><div class="comparison-label"><span>NBA: eight leading schools</span>
+        <strong>17.95%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:86.96%;background:#2166AC"></div></div><div class="comparison-label"><span>NFL: eight leading schools</span>
+        <strong>4.56%</strong></div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:22.08%;background:#287D70"></div></div></article>
+    <p>The eight leading NBA institutions account for 49 of 273 tract-matched NBA athletes. Their NFL counterparts account for 69 of 1514 tract-matched NFL athletes.</p>
+    <p>The mapped NBA sample exhibits greater concentration among leading institutions. Selective recruitment, specialist programs, roster sizes and unequal mapping coverage complicate comparisons with the NFL.</p>
+    <p>These results do not establish that basketball is inherently more geographically concentrated across the complete professional athlete populations.</p>
+    <a class="supporting-map" href="maps.html#map-2">
+        <img src="assets/map_previews/Static_Map_2_National_Concentration.webp" alt="America&#x27;s professional athlete geography" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 2</div>
+        <strong>America&#x27;s professional athlete geography</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a><a class="supporting-map" href="maps.html#map-5">
+        <img src="assets/map_previews/Static_Map_5_Hexagonal_Concentration.webp" alt="Concentrations beyond state boundaries" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 5</div>
+        <strong>Concentrations beyond state boundaries</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a><a class="supporting-map" href="maps.html#map-6">
+        <img src="assets/map_previews/Static_Map_6_Relative_Concentration.webp" alt="Two sports, different geographies" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 6</div>
+        <strong>Two sports, different geographies</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="state-representation">
+        <div class="finding-number">Finding 06</div>
+        <h2>Population-adjusted representation reveals another sporting geography.</h2>
+    <p>Location quotients compare a jurisdiction's share of mapped athletes with its share of contemporary population.</p>
+    <div class="interpretation-panel"><h3>Reading a location quotient</h3>
+        <p>1.00 indicates proportional representation; values above 1.00 indicate relative overrepresentation and values below 1.00 indicate relative underrepresentation.</p></div>
+    <div class="card-grid"><article class="card"><h3>NBA · Highest representation</h3><div class="table-wrap"><table><thead><tr><th>Jurisdiction</th><th>Athletes</th><th>LQ</th></tr></thead><tbody><tr><td>District of Columbia</td><td>3</td><td><strong>5.40×</strong></td></tr><tr><td>New Hampshire</td><td>5</td><td><strong>4.40×</strong></td></tr><tr><td>Kansas</td><td>6</td><td><strong>2.50×</strong></td></tr><tr><td>Florida</td><td>44</td><td><strong>2.41×</strong></td></tr><tr><td>Delaware</td><td>2</td><td><strong>2.40×</strong></td></tr></tbody></table></div></article><article class="card"><h3>NBA · Lowest non-zero representation</h3><div class="table-wrap"><table><thead><tr><th>Jurisdiction</th><th>Athletes</th><th>LQ</th></tr></thead><tbody><tr><td>New York</td><td>2</td><td><strong>0.12×</strong></td></tr><tr><td>Kentucky</td><td>1</td><td><strong>0.27×</strong></td></tr><tr><td>Oregon</td><td>1</td><td><strong>0.29×</strong></td></tr><tr><td>Massachusetts</td><td>2</td><td><strong>0.35×</strong></td></tr><tr><td>Michigan</td><td>3</td><td><strong>0.37×</strong></td></tr></tbody></table></div></article><div class="note">
+        <strong>NBA: jurisdictions with no mapped athletes</strong>
+        <p>Alaska, Hawaii, Idaho, Montana, New Mexico, South Dakota, Vermont, West Virginia, Wyoming</p>
+        Zero mapped athletes does not establish that no professional athletes attended schools there.
+        </div><article class="card"><h3>NFL · Highest representation</h3><div class="table-wrap"><table><thead><tr><th>Jurisdiction</th><th>Athletes</th><th>LQ</th></tr></thead><tbody><tr><td>Georgia</td><td>136</td><td><strong>2.75×</strong></td></tr><tr><td>Louisiana</td><td>51</td><td><strong>2.45×</strong></td></tr><tr><td>Alabama</td><td>54</td><td><strong>2.35×</strong></td></tr><tr><td>Mississippi</td><td>29</td><td><strong>2.18×</strong></td></tr><tr><td>Florida</td><td>167</td><td><strong>1.65×</strong></td></tr></tbody></table></div></article><article class="card"><h3>NFL · Lowest non-zero representation</h3><div class="table-wrap"><table><thead><tr><th>Jurisdiction</th><th>Athletes</th><th>LQ</th></tr></thead><tbody><tr><td>Rhode Island</td><td>1</td><td><strong>0.20×</strong></td></tr><tr><td>New York</td><td>18</td><td><strong>0.20×</strong></td></tr><tr><td>New Mexico</td><td>2</td><td><strong>0.21×</strong></td></tr><tr><td>South Dakota</td><td>1</td><td><strong>0.24×</strong></td></tr><tr><td>Montana</td><td>2</td><td><strong>0.40×</strong></td></tr></tbody></table></div></article><div class="note">
+        <strong>NFL: jurisdictions with no mapped athletes</strong>
+        <p>Alaska, Maine, New Hampshire, Vermont, Wyoming</p>
+        Zero mapped athletes does not establish that no professional athletes attended schools there.
+        </div></div>
+    <p>Small athlete counts can generate large ratios. Contemporary total population is a contextual denominator, not historical school enrolment or the number of individuals eligible to become professional athletes.</p>
+    <p>American Samoa is excluded from comparable population-adjusted rankings.</p>
+    <a class="supporting-map" href="maps.html#map-7">
+        <img src="assets/map_previews/Static_Map_7_State_Representation.webp" alt="Beyond absolute athlete counts" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 7</div>
+        <strong>Beyond absolute athlete counts</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="specialist-institutions">
+        <div class="finding-number">Finding 07</div>
+        <h2>Exceptional institutions complicate the geography of athletic talent.</h2>
+    <p>Schools associated with unusually large numbers of professional athletes require careful institutional interpretation rather than direct attribution to surrounding neighbourhoods.</p>
+    <div class="card-grid"><article class="card"><h3>IMG Academy</h3>
+        <p>Bradenton, Florida</p>
+        <div class="card-grid">
+            
+    <div class="stat-card">
+
+        <strong style="color:#2166AC;">14</strong>
+
+        <small>NBA athletes</small>
+
+    </div>
+    
+            
+    <div class="stat-card">
+
+        <strong style="color:#287D70;">19</strong>
+
+        <small>NFL athletes</small>
+
+    </div>
+    
+        </div></article><article class="card"><h3>Montverde Academy</h3>
+        <p>Montverde, Florida</p>
+        <div class="card-grid">
+            
+    <div class="stat-card">
+
+        <strong style="color:#2166AC;">15</strong>
+
+        <small>NBA athletes</small>
+
+    </div>
+    
+            
+    <div class="stat-card">
+
+        <strong style="color:#287D70;">0</strong>
+
+        <small>NFL athletes</small>
+
+    </div>
+    
+        </div></article></div>
+    <details class="analysis-details"><summary>Eight leading institutions for each sport</summary>
+        <div class="table-wrap"><table><thead><tr><th>Sport</th><th>Rank</th><th>Institution</th><th>Location</th><th>Athletes</th></tr></thead><tbody><tr><td>NBA</td><td>1</td><td>Montverde Academy</td><td>Montverde, Florida</td><td>15</td></tr><tr><td>NBA</td><td>2</td><td>IMG Academy</td><td>Bradenton, Florida</td><td>14</td></tr><tr><td>NBA</td><td>3</td><td>AZ Compass Prep</td><td>Chandler, Arizona</td><td>5</td></tr><tr><td>NBA</td><td>4</td><td>Brewster Academy</td><td>Wolfeboro, New Hampshire</td><td>3</td></tr><tr><td>NBA</td><td>5</td><td>La Lumiere School</td><td>La Porte, Indiana</td><td>3</td></tr><tr><td>NBA</td><td>6</td><td>Perry</td><td>Gilbert, Arizona</td><td>3</td></tr><tr><td>NBA</td><td>7</td><td>Sierra Canyon</td><td>Chatsworth, California</td><td>3</td></tr><tr><td>NBA</td><td>8</td><td>Sunrise Christian Academy</td><td>Bel Aire, Kansas</td><td>3</td></tr><tr><td>NFL</td><td>1</td><td>IMG Academy</td><td>Bradenton, Florida</td><td>19</td></tr><tr><td>NFL</td><td>2</td><td>Saint Thomas Aquinas</td><td>Fort Lauderdale, Florida</td><td>9</td></tr><tr><td>NFL</td><td>3</td><td>American Heritage</td><td>Plantation, Florida</td><td>8</td></tr><tr><td>NFL</td><td>4</td><td>Bishop Gorman</td><td>Las Vegas, Nevada</td><td>7</td></tr><tr><td>NFL</td><td>5</td><td>DeMatha Catholic</td><td>Hyattsville, Maryland</td><td>7</td></tr><tr><td>NFL</td><td>6</td><td>Saint Joseph&#x27;s Prep</td><td>Philadelphia, Pennsylvania</td><td>7</td></tr><tr><td>NFL</td><td>7</td><td>Hillgrove</td><td>Powder Springs, Georgia</td><td>6</td></tr><tr><td>NFL</td><td>8</td><td>Mater Dei</td><td>Santa Ana, California</td><td>6</td></tr></tbody></table></div><p class="muted">Equal athlete counts are ordered alphabetically.</p></details>
+    <div class="interpretation-panel"><h3>Recruitment versus local development</h3>
+        <p>Specialist institutions such as IMG Academy and Montverde Academy illustrate how athletic programs may recruit students nationally and internationally. Athletes may transfer schools, attend boarding institutions or commute from different neighbourhoods.</p>
+        <p>Exceptional concentrations may reflect selective recruitment, specialised coaching, facilities, competition exposure and institutional resources. The analysis cannot disentangle these mechanisms.</p>
+        <p>An athlete attending a school in an affluent tract may have grown up in a disadvantaged neighbourhood, and vice versa. School neighbourhood characteristics cannot be attributed directly to individual athletes.</p>
+    </div>
+    <a class="supporting-map" href="maps.html#map-9">
+        <img src="assets/map_previews/Static_Map_9_Exceptional_Schools.webp" alt="Schools with exceptional athlete concentrations" loading="lazy">
+        <div><div class="figure-number">Supporting evidence · Map 9</div>
+        <strong>Schools with exceptional athlete concentrations</strong>
+        <small>Explore the geographical evidence &#8594;</small></div></a>
+</section><section id="mapping-coverage">
+        <div class="finding-number">Data quality</div>
+        <h2>Unequal mapping coverage affects comparisons between sports.</h2>
+    <div class="card-grid"><article class="card"><h3>NBA mapping coverage</h3>
+        <div class="coverage-value">52.2%</div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:52.20%;background:#2166AC"></div></div>
+        <p>273 mapped of 523 original records.
+        250 remain unmapped.</p></article><article class="card"><h3>NFL mapping coverage</h3>
+        <div class="coverage-value">87.3%</div>
+        <div class="comparison-track"><div class="comparison-fill"
+        style="width:87.32%;background:#287D70"></div></div>
+        <p>1,515 mapped of 1,735 original records.
+        220 remain unmapped.</p></article></div>
+    <div class="table-wrap"><table><thead><tr><th>Sport</th><th>Original</th><th>Mapped</th><th>Unmapped</th><th>Coverage</th></tr></thead><tbody><tr><td>NBA</td><td>523</td><td>273</td><td>250</td><td>52.2%</td></tr><tr><td>NFL</td><td>1735</td><td>1515</td><td>220</td><td>87.3%</td></tr></tbody></table></div>
+    <p>The study maps 1,788 of 2,258 original athlete records (79.2%). NBA coverage is substantially lower than NFL coverage.</p>
+    <p>Differences in school data availability, international pathways and geographical matching may contribute to this disparity. Missing records cannot be assumed to be geographically or socioeconomically random.</p>
+    <p>The mapped distributions should therefore not be treated as complete representations of either professional athlete population.</p>
+</section><section id="sensitivity">
+        <div class="finding-number">Robustness assessment</div>
+        <h2>How sensitive are the findings to geographical matching uncertainty?</h2>
+    <p>The sensitivity analysis excludes school records with outstanding review flags and recalculates median poverty and income.</p>
+    <div class="table-wrap"><table><thead><tr><th>Sample</th><th>Schools</th><th>NBA</th><th>NFL</th><th>Median poverty</th><th>Median income</th></tr></thead><tbody><tr><td>All tract-matched school records</td><td>1307</td><td>273</td><td>1514</td><td>11.90%<br><small>n = 828</small></td><td>$85,567<br><small>n = 1,271</small></td></tr><tr><td>Records without outstanding review flags</td><td>976</td><td>175</td><td>1125</td><td>12.04%<br><small>n = 627</small></td><td>$84,950<br><small>n = 946</small></td></tr></tbody></table></div>
+    <p>These comparisons are school-record-weighted, unlike the unique tract-weighted national comparisons.</p>
+    <p>The restricted sample assesses sensitivity to flagged geographical matches. It does not eliminate selection bias, verify every remaining record or address missing athletes.</p>
+</section><section id="interpretation">
+        <div class="finding-number">Final interpretation</div>
+        <h2>What can the study establish — and what remains unknown?</h2>
+    <div class="card-grid">
+        <article class="card"><h3>What the evidence establishes</h3><p>Mapped athlete-associated schools occupy diverse geographical and socioeconomic environments. National patterns, local variation and institutional concentration provide complementary descriptive evidence.</p></article>
+        <article class="card"><h3>What the evidence cannot establish</h3><p>The data cannot determine athletes' childhood socioeconomic backgrounds, complete developmental histories, causal neighbourhood effects or probabilities of becoming professional athletes.</p></article>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Limitation</th><th>Interpretive implication</th></tr></thead><tbody><tr><td><strong>Birthplace availability</strong></td><td>Comprehensive and precise birthplace information was difficult to obtain across both sports.</td></tr><tr><td><strong>Institutional geography</strong></td><td>School locations do not establish residential locations or individual socioeconomic backgrounds.</td></tr><tr><td><strong>Specialist programs and recruitment</strong></td><td>Selective recruitment may concentrate already talented athletes at particular institutions.</td></tr><tr><td><strong>Transfers and mobility</strong></td><td>One recorded school cannot capture an athlete&#x27;s entire educational or developmental pathway.</td></tr><tr><td><strong>Temporal mismatch</strong></td><td>Contemporary school directories and ACS estimates may differ from conditions during actual attendance.</td></tr><tr><td><strong>Unequal mapping coverage</strong></td><td>Missing records may influence geographical and socioeconomic patterns, particularly for the NBA.</td></tr><tr><td><strong>Missing enrolment denominators</strong></td><td>Athlete counts cannot establish institutional success rates or individual probabilities.</td></tr><tr><td><strong>Statistical uncertainty</strong></td><td>Even ACS estimates with CV below 40% retain sampling uncertainty.</td></tr><tr><td><strong>Geographical aggregation</strong></td><td>Results may change under alternative neighbourhood definitions or spatial aggregation methods.</td></tr><tr><td><strong>Comparison-group limitations</strong></td><td>Other eligible Census tracts are not a matched comparison group of all high schools.</td></tr></tbody></table></div>
+    <div class="feature-panel"><div class="eyebrow">Research conclusion</div>
+        <h3>Geography matters, but it does not tell the entire story.</h3>
+        <p>The observed distribution challenges a simple narrative linking professional athlete concentration exclusively to socioeconomic disadvantage. National comparisons, local exceptions, institutional recruitment and incomplete mapping require a more nuanced interpretation.</p>
+        <p>Where athletes originate, where they develop and where they attend school are distinct geographical processes. The present study identifies recorded institutional affiliations but cannot fully disentangle these processes.</p>
+        <div class="actions"><a class="button light" href="methodology.html">Review data and methods</a>
+        <a class="button outline" href="explore.html">Return to the interactive atlas</a></div>
+    </div>
+</section></div>
+</div>
+
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+
+                <div class="footer-title">
+                    Professional Athlete Atlas
+                </div>
+
+                Ghazi Shoaib Ahmed<br>
+                Command Line GIS · Rutgers University<br>
+                2026
+
+            </div>
+
+            <div>
+
+                2026 professional athlete roster snapshots<br>
+                2020–2024 ACS five-year estimates<br>
+
+                <a href="methodology.html">
+                    Data, methods and limitations
+                </a>
+
+            </div>
+
+            <div>
+
+                <a href="explore.html">
+                    Interactive atlas
+                </a><br>
+
+                <a href="maps.html">
+                    Static map gallery
+                </a><br>
+
+                <a href="findings.html">
+                    Research findings
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    
+
+</body>
+</html>

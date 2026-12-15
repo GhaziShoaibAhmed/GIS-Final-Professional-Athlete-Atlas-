@@ -1,0 +1,7 @@
+Indicator,Calculation,Definition
+Poverty rate,100 × B17001_002E / B17001_001E,Percentage below the poverty threshold among people for whom poverty status is determined.
+Median household income,B19013_001E,Median household income in 2024 inflation-adjusted US dollars.
+Educational disadvantage,100 − DP02_0067PE,Percentage of adults aged 25 or older with less than a high-school qualification.
+Population density,"B01003_001E / (ALAND / 1,000,000)",Residents per square kilometre of land area.
+Athlete concentration,Count of mapped athlete records,Number of recorded athlete affiliations within a geographical unit.
+Location quotient,Jurisdiction athlete share / jurisdiction population share,Relative athlete representation compared with contemporary population.

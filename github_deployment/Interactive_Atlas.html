@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Professional Athlete Atlas</title>
+
+<style>
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+    background:#E8EEF1;
+    color:#20332F;
+    font-family:Inter,Arial,sans-serif;
+}
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:20px 28px;
+    background:#172D3B;
+    color:white;
+}
+
+.brand {
+    font-size:23px;
+    font-weight:750;
+    letter-spacing:-0.5px;
+}
+
+.subtitle {
+    font-size:12px;
+    color:#BDD0D8;
+    margin-top:5px;
+}
+
+.snapshot {
+    border:1px solid #FFFFFF35;
+    padding:8px 13px;
+    border-radius:20px;
+    font-size:11px;
+    white-space:nowrap;
+}
+
+.toolbar {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    background:white;
+    padding:13px 24px;
+    border-bottom:1px solid #D8E1E5;
+}
+
+.tabs {
+    display:flex;
+    gap:4px;
+    padding:4px;
+    background:#EDF2F3;
+    border-radius:10px;
+}
+
+button,select {
+    font-family:inherit;
+    font-size:13px;
+}
+
+button {
+    border:0;
+    padding:10px 16px;
+    border-radius:7px;
+    cursor:pointer;
+    background:transparent;
+    color:#526770;
+    font-weight:600;
+}
+
+button.active {
+    background:#203B49;
+    color:white;
+}
+
+button:hover {
+    opacity:0.85;
+}
+
+button:focus-visible,select:focus-visible {
+    outline:3px solid #57A99A;
+}
+
+.navigation {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.navigation label {
+    font-size:12px;
+    font-weight:600;
+    color:#526770;
+}
+
+select {
+    padding:10px 12px;
+    border:1px solid #CDD8DD;
+    border-radius:8px;
+    background:white;
+    color:#20332F;
+    max-width:220px;
+}
+
+#current-view {
+    margin-left:auto;
+    font-size:12px;
+    color:#526770;
+}
+
+.map-shell {
+    flex:1;
+    min-height:0;
+    padding:10px;
+    display:flex;
+}
+
+iframe {
+    width:100%;
+    flex:1;
+    min-height:0;
+    border:1px solid #D2DDE1;
+    border-radius:13px;
+    background:white;
+}
+
+footer {
+    padding:7px 20px;
+    color:#647780;
+    font-size:10px;
+    background:#F6F8F8;
+}
+
+@media(max-width:800px) {
+
+    header {
+        padding:12px 15px;
+    }
+
+    .brand {
+        font-size:18px;
+    }
+
+    .snapshot {
+        display:none;
+    }
+
+    .toolbar {
+        padding:8px;
+        gap:8px;
+    }
+
+    select {
+        max-width:175px;
+    }
+
+    .navigation label {
+        display:none;
+    }
+
+    #current-view {
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <div class="brand">Professional Athlete Atlas</div>
+
+        <div class="subtitle">
+            Exploring geography, opportunity and neighbourhood conditions
+        </div>
+    </div>
+
+    <div class="snapshot">2026 NBA & NFL</div>
+
+</header>
+
+<div class="toolbar">
+
+    <div class="tabs">
+
+        <button id="national-tab" class="active">
+            National
+        </button>
+
+        <button id="state-tab">
+            State explorer
+        </button>
+
+    </div>
+
+    <div class="navigation">
+
+        <label for="region">Region</label>
+
+        <select id="region">
+            <option value="Contiguous United States">Contiguous United States</option><option value="Northeast">Northeast</option><option value="Midwest">Midwest</option><option value="South">South</option><option value="Western mainland">Western mainland</option><option value="Alaska">Alaska</option><option value="Hawaii">Hawaii</option><option value="American Samoa">American Samoa</option>
+        </select>
+
+    </div>
+
+    <div class="navigation">
+
+        <label for="state">State or territory</label>
+
+        <select id="state">
+            <option value="">Select jurisdiction</option>
+            <optgroup label="Northeast"><option value="09">Connecticut</option><option value="23">Maine</option><option value="25">Massachusetts</option><option value="33">New Hampshire</option><option value="34">New Jersey</option><option value="36">New York</option><option value="42">Pennsylvania</option><option value="44">Rhode Island</option><option value="50">Vermont</option></optgroup><optgroup label="Midwest"><option value="17">Illinois</option><option value="18">Indiana</option><option value="19">Iowa</option><option value="20">Kansas</option><option value="26">Michigan</option><option value="27">Minnesota</option><option value="29">Missouri</option><option value="31">Nebraska</option><option value="38">North Dakota</option><option value="39">Ohio</option><option value="46">South Dakota</option><option value="55">Wisconsin</option></optgroup><optgroup label="South"><option value="01">Alabama</option><option value="05">Arkansas</option><option value="10">Delaware</option><option value="11">District of Columbia</option><option value="12">Florida</option><option value="13">Georgia</option><option value="21">Kentucky</option><option value="22">Louisiana</option><option value="24">Maryland</option><option value="28">Mississippi</option><option value="37">North Carolina</option><option value="40">Oklahoma</option><option value="45">South Carolina</option><option value="47">Tennessee</option><option value="48">Texas</option><option value="51">Virginia</option><option value="54">West Virginia</option></optgroup><optgroup label="West"><option value="02">Alaska</option><option value="04">Arizona</option><option value="06">California</option><option value="08">Colorado</option><option value="15">Hawaii</option><option value="16">Idaho</option><option value="30">Montana</option><option value="32">Nevada</option><option value="35">New Mexico</option><option value="41">Oregon</option><option value="49">Utah</option><option value="53">Washington</option><option value="56">Wyoming</option></optgroup><optgroup label="Territories"><option value="60">American Samoa</option></optgroup>
+        </select>
+
+    </div>
+
+    <div id="current-view">National overview</div>
+
+</div>
+
+<main class="map-shell">
+
+    <iframe
+        id="atlas-frame"
+        title="Interactive geographical explorer"
+        src="National_Explorer.html"
+        allowfullscreen>
+    </iframe>
+
+</main>
+
+<footer>
+    2020–2024 ACS estimates · 2026 mapped athlete records ·
+    School neighbourhoods, not individual socioeconomic backgrounds.
+</footer>
+
+<script>
+
+const frame = document.getElementById("atlas-frame");
+
+const nationalTab = document.getElementById("national-tab");
+const stateTab = document.getElementById("state-tab");
+
+const region = document.getElementById("region");
+const state = document.getElementById("state");
+
+const currentView = document.getElementById("current-view");
+
+const regionBounds = {"Contiguous United States": [[24.0, -125.0], [49.5, -66.5]], "Northeast": [[38.8, -80.7], [47.6, -66.8]], "Midwest": [[35.8, -104.2], [49.5, -80.3]], "South": [[24.3, -106.7], [39.8, -75.0]], "Western mainland": [[30.8, -125.0], [49.5, -102.0]], "Alaska": [[51.0, -179.0], [72.0, -129.0]], "Hawaii": [[18.7, -160.5], [22.5, -154.5]], "American Samoa": [[-14.45, -171.1], [-13.9, -169.4]]};
+const stateNames = {"01": "Alabama", "02": "Alaska", "04": "Arizona", "05": "Arkansas", "06": "California", "08": "Colorado", "09": "Connecticut", "10": "Delaware", "11": "District of Columbia", "12": "Florida", "13": "Georgia", "15": "Hawaii", "16": "Idaho", "17": "Illinois", "18": "Indiana", "19": "Iowa", "20": "Kansas", "21": "Kentucky", "22": "Louisiana", "23": "Maine", "24": "Maryland", "25": "Massachusetts", "26": "Michigan", "27": "Minnesota", "28": "Mississippi", "29": "Missouri", "30": "Montana", "31": "Nebraska", "32": "Nevada", "33": "New Hampshire", "34": "New Jersey", "35": "New Mexico", "36": "New York", "37": "North Carolina", "38": "North Dakota", "39": "Ohio", "40": "Oklahoma", "41": "Oregon", "42": "Pennsylvania", "44": "Rhode Island", "45": "South Carolina", "46": "South Dakota", "47": "Tennessee", "48": "Texas", "49": "Utah", "50": "Vermont", "51": "Virginia", "53": "Washington", "54": "West Virginia", "55": "Wisconsin", "56": "Wyoming", "60": "American Samoa"};
+
+let pendingRegion = "Contiguous United States";
+let lastState = "34";
+
+function getLeafletMap() {
+
+    try {
+
+        const win = frame.contentWindow;
+
+        const mapName = Object.keys(win).find(
+            key => key.startsWith("map_") &&
+            win[key] &&
+            typeof win[key].fitBounds === "function"
+        );
+
+        return mapName ? win[mapName] : null;
+
+    } catch(error) {
+
+        return null;
+    }
+}
+
+function nationalView() {
+
+    nationalTab.classList.add("active");
+    stateTab.classList.remove("active");
+
+    currentView.textContent = "National overview";
+
+    state.value = "";
+
+    frame.src = "National_Explorer.html";
+}
+
+function stateView(code) {
+
+    if(!code || !stateNames[code]) return;
+
+    lastState = code;
+
+    nationalTab.classList.remove("active");
+    stateTab.classList.add("active");
+
+    state.value = code;
+
+    currentView.textContent = stateNames[code];
+
+    frame.src = "states/state_" + code + ".html";
+}
+
+function zoomRegion() {
+
+    const map = getLeafletMap();
+
+    if(!map || !pendingRegion) return;
+
+    const bounds = regionBounds[pendingRegion];
+
+    if(bounds) {
+
+        map.invalidateSize();
+
+        map.fitBounds(bounds, {
+            padding:[12,12],
+            animate:false
+        });
+
+        pendingRegion = null;
+    }
+}
+
+nationalTab.onclick = () => {
+
+    region.value = "Contiguous United States";
+    pendingRegion = region.value;
+
+    nationalView();
+};
+
+stateTab.onclick = () => {
+
+    if(lastState) stateView(lastState);
+};
+
+state.onchange = () => {
+
+    if(state.value) stateView(state.value);
+};
+
+region.onchange = () => {
+
+    pendingRegion = region.value;
+
+    if(nationalTab.classList.contains("active")) {
+
+        zoomRegion();
+
+    } else {
+
+        nationalView();
+    }
+};
+
+frame.addEventListener("load", () => {
+
+    try {
+
+        const path = frame.contentWindow.location.pathname;
+
+        const match = path.match(/state_(\d{2})\.html$/);
+
+        if(match) {
+
+            const code = match[1];
+
+            lastState = code;
+            state.value = code;
+
+            nationalTab.classList.remove("active");
+            stateTab.classList.add("active");
+
+            currentView.textContent = stateNames[code] || code;
+
+        } else {
+
+            nationalTab.classList.add("active");
+            stateTab.classList.remove("active");
+
+            state.value = "";
+            currentView.textContent = "National overview";
+
+            zoomRegion();
+        }
+
+        // Keep internal map navigation within the unified atlas
+        frame.contentDocument.addEventListener("click", event => {
+
+            const link = event.target.closest("a");
+
+            if(!link) return;
+
+            const href = link.getAttribute("href") || "";
+
+            if(/state_\d{2}\.html/.test(href)) {
+
+                const code = href.match(
+                    /state_(\d{2})\.html/
+                )[1];
+
+                if(stateNames[code]) {
+
+                    event.preventDefault();
+                    stateView(code);
+                }
+
+            } else if(href.includes("National_Explorer.html")) {
+
+                event.preventDefault();
+
+                pendingRegion = region.value;
+                nationalView();
+            }
+        });
+
+    } catch(error) {
+
+        console.warn("Navigation synchronisation:", error);
+    }
+});
+
+</script>
+
+</body>
+</html>

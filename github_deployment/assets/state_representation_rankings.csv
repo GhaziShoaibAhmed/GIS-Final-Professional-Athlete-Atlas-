@@ -1,0 +1,21 @@
+Sport,Category,State,Athlete_Count,Location_Quotient
+NBA,Highest representation,District of Columbia,3,5.400920168817728
+NBA,Highest representation,New Hampshire,5,4.396610175651633
+NBA,Highest representation,Kansas,6,2.4970265004304126
+NBA,Highest representation,Florida,44,2.4075434525817974
+NBA,Highest representation,Delaware,2,2.402171912008955
+NBA,Lowest non-zero representation,New York,2,0.12405070846003738
+NBA,Lowest non-zero representation,Kentucky,1,0.27047095289655526
+NBA,Lowest non-zero representation,Oregon,1,0.28830599314578675
+NBA,Lowest non-zero representation,Massachusetts,2,0.3482477051568496
+NBA,Lowest non-zero representation,Michigan,3,0.36512222362630997
+NFL,Highest representation,Georgia,136,2.7493071975639602
+NFL,Highest representation,Louisiana,51,2.4456955275678123
+NFL,Highest representation,Alabama,54,2.3478463319909166
+NFL,Highest representation,Mississippi,29,2.1765481094981283
+NFL,Highest representation,Florida,167,1.6476869452782623
+NFL,Lowest non-zero representation,Rhode Island,1,0.20073110585051154
+NFL,Lowest non-zero representation,New York,18,0.20131611009663924
+NFL,Lowest non-zero representation,New Mexico,2,0.20862270996591856
+NFL,Lowest non-zero representation,South Dakota,1,0.24372813397558757
+NFL,Lowest non-zero representation,Montana,2,0.3960438422512806

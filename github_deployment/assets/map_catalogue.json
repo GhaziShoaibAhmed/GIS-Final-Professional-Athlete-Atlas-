@@ -1,0 +1,101 @@
+[
+  {
+    "number": 1,
+    "title": "The geography of neighbourhood poverty",
+    "category": "Socioeconomic conditions",
+    "group": "socioeconomic",
+    "question": "Are athlete-associated schools situated in high-poverty neighbourhoods?",
+    "description": "Examines neighbourhood poverty across four states with substantial mapped athlete concentrations, including detailed urban views and explicit statistical reliability classifications.",
+    "filename": "Static_Map_1_Poverty.png",
+    "size_mb": 1.97,
+    "preview": "assets/map_previews/Static_Map_1_Poverty.webp"
+  },
+  {
+    "number": 2,
+    "title": "America's professional athlete geography",
+    "category": "National distribution",
+    "group": "concentration",
+    "question": "Where are NBA and NFL school affiliations concentrated?",
+    "description": "Compares state-level athlete shares and institutional concentrations across both sports, including supplementary territorial coverage.",
+    "filename": "Static_Map_2_National_Concentration.png",
+    "size_mb": 0.93,
+    "preview": "assets/map_previews/Static_Map_2_National_Concentration.webp"
+  },
+  {
+    "number": 3,
+    "title": "Population density and sporting concentration",
+    "category": "Urban geography",
+    "group": "socioeconomic",
+    "question": "Are schools associated with more athletes located in denser neighbourhoods?",
+    "description": "Examines population density surrounding athlete-associated schools and compares institutions with different athlete counts.",
+    "filename": "Static_Map_3_Population_Density.png",
+    "size_mb": 1.23,
+    "preview": "assets/map_previews/Static_Map_3_Population_Density.webp"
+  },
+  {
+    "number": 4,
+    "title": "Mapping multiple dimensions of disadvantage",
+    "category": "Joint socioeconomic conditions",
+    "group": "socioeconomic",
+    "question": "Where do poverty and educational disadvantage occur together?",
+    "description": "Combines poverty and educational disadvantage using national terciles and compares joint disadvantage across eligible Census tracts.",
+    "filename": "Static_Map_4_Bivariate_Disadvantage.png",
+    "size_mb": 1.37,
+    "preview": "assets/map_previews/Static_Map_4_Bivariate_Disadvantage.webp"
+  },
+  {
+    "number": 5,
+    "title": "Concentrations beyond state boundaries",
+    "category": "Spatial aggregation",
+    "group": "concentration",
+    "question": "Which geographical clusters emerge independently of state boundaries?",
+    "description": "Uses equal-area hexagonal aggregation to identify geographical concentrations without relying on administrative boundaries.",
+    "filename": "Static_Map_5_Hexagonal_Concentration.png",
+    "size_mb": 0.62,
+    "preview": "assets/map_previews/Static_Map_5_Hexagonal_Concentration.webp"
+  },
+  {
+    "number": 6,
+    "title": "Two sports, different geographies",
+    "category": "Sport-specific distribution",
+    "group": "representation",
+    "question": "How does observed NBA geography differ from NFL geography?",
+    "description": "Examines differences in mapped athlete distributions while recognising unequal roster sizes and mapping coverage.",
+    "filename": "Static_Map_6_Relative_Concentration.png",
+    "size_mb": 0.48,
+    "preview": "assets/map_previews/Static_Map_6_Relative_Concentration.webp"
+  },
+  {
+    "number": 7,
+    "title": "Beyond absolute athlete counts",
+    "category": "Population-adjusted representation",
+    "group": "representation",
+    "question": "Which states have larger athlete shares relative to their population shares?",
+    "description": "Uses location quotients to compare mapped athlete representation with contemporary state population shares.",
+    "filename": "Static_Map_7_State_Representation.png",
+    "size_mb": 0.63,
+    "preview": "assets/map_previews/Static_Map_7_State_Representation.webp"
+  },
+  {
+    "number": 8,
+    "title": "Neighbourhood differences across urban areas",
+    "category": "Local socioeconomic analysis",
+    "group": "socioeconomic",
+    "question": "Do national socioeconomic patterns hold across different urban environments?",
+    "description": "Compares poverty and educational disadvantage between athlete-associated and other eligible tracts within six selected urban study areas.",
+    "filename": "Static_Map_8_Metropolitan_Comparisons.png",
+    "size_mb": 1.82,
+    "preview": "assets/map_previews/Static_Map_8_Metropolitan_Comparisons.webp"
+  },
+  {
+    "number": 9,
+    "title": "Schools with exceptional athlete concentrations",
+    "category": "Institutional concentration",
+    "group": "concentration",
+    "question": "Which institutions account for particularly large numbers of mapped athletes?",
+    "description": "Identifies leading NBA and NFL institutions and examines their neighbourhood conditions, recognising the influence of recruitment, transfers and specialist athletic programs.",
+    "filename": "Static_Map_9_Exceptional_Schools.png",
+    "size_mb": 0.73,
+    "preview": "assets/map_previews/Static_Map_9_Exceptional_Schools.webp"
+  }
+]

@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+    <style>
+    * {box-sizing:border-box;}
+
+    body {
+        font-family:Inter,Arial,sans-serif;
+        background:#E8EEF1;
+        color:#20332F;
+        margin:0;
+        overflow:hidden;
+    }
+
+    #atlas-header {
+        position:fixed;
+        top:0; left:0; right:0;
+        height:66px;
+        background:white;
+        border-bottom:1px solid #DCE3E6;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:12px 22px;
+        z-index:1000;
+    }
+
+    #atlas-header strong {
+        font-size:15px;
+        letter-spacing:1.1px;
+    }
+
+    #atlas-header small {
+        display:block;
+        color:#718087;
+        font-size:11px;
+        margin-top:4px;
+    }
+
+    #atlas-header nav {
+        display:flex;
+        align-items:center;
+        gap:14px;
+        font-size:13px;
+    }
+
+    #atlas-header a {
+        color:#286C82;
+        text-decoration:none;
+    }
+
+    .active-tab {
+        background:#203B49;
+        color:white;
+        border-radius:20px;
+        padding:8px 14px;
+    }
+
+    #atlas-sidebar {
+        position:fixed;
+        top:78px;
+        bottom:12px;
+        left:12px;
+        width:330px;
+        padding:12px;
+        overflow-y:auto;
+        background:#F5F7F8;
+        border-radius:14px;
+    }
+
+    #map_3eb3a515829d8f3d5c970d8625a01afe {
+        position:absolute !important;
+        top:78px !important;
+        left:354px !important;
+        width:calc(100% - 366px) !important;
+        height:calc(100% - 90px) !important;
+        border-radius:15px;
+        background:#E5EBED;
+        overflow:hidden;
+    }
+
+    h1 {font-size:27px;margin:4px 0 16px;}
+    h3 {font-size:15px;margin:0 0 12px;}
+
+    .eyebrow {
+        font-size:10px;
+        letter-spacing:1.5px;
+        color:#68818D;
+        font-weight:700;
+    }
+
+    label {
+        font-size:12px;
+        font-weight:600;
+        display:block;
+        margin:10px 0 5px;
+    }
+
+    select,input:not([type=range]) {
+        width:100%;
+        padding:9px;
+        border:1px solid #CDD7DC;
+        border-radius:7px;
+        background:white;
+        color:#20332F;
+        font-size:13px;
+    }
+
+    input[type=range] {
+        width:100%;
+        accent-color:#57A99A;
+    }
+
+    .panel,.dark-panel {
+        padding:15px;
+        border-radius:13px;
+        margin:12px 0;
+        font-size:13px;
+    }
+
+    .panel {
+        background:white;
+        border:1px solid #E1E7E9;
+    }
+
+    .dark-panel {
+        background:linear-gradient(145deg,#172936,#234758);
+        color:white;
+        box-shadow:0 5px 15px #17293620;
+    }
+
+    .stat-grid {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:7px;
+        margin:12px 0;
+    }
+
+    .stat-grid div {
+        padding:10px;
+        background:#EAF0F0;
+        border-radius:8px;
+    }
+
+    .stat-grid strong {
+        font-size:23px;
+        display:block;
+        color:#203B49;
+    }
+
+    .stat-grid small {
+        font-size:11px;
+        color:#62747E;
+    }
+
+    .legend-row {
+        display:flex;
+        align-items:center;
+        gap:9px;
+        margin:5px 0;
+        font-size:11px;
+    }
+
+    .swatch {
+        width:23px;
+        height:12px;
+        border-radius:2px;
+        border:1px solid #FFFFFF55;
+    }
+
+    .sport-legend {
+        display:flex;
+        justify-content:space-between;
+        font-size:12px;
+        margin:10px 0;
+    }
+
+    button {
+        border:none;
+        border-radius:7px;
+        padding:10px;
+        cursor:pointer;
+        background:#203B49;
+        color:white;
+        width:100%;
+        margin-top:8px;
+    }
+
+    #atlas-results {
+        max-height:220px;
+        overflow-y:auto;
+    }
+
+    #atlas-results button {
+        background:#EDF3F3;
+        color:#20332F;
+        text-align:left;
+        font-size:12px;
+    }
+
+    #atlas-visible,.method-note {
+        color:#647780;
+        font-size:11px;
+        line-height:1.5;
+    }
+
+    @media(max-width:720px) {
+        #atlas-header {padding:9px 12px;}
+        #atlas-header small {display:none;}
+        #atlas-header nav {font-size:11px;gap:7px;}
+        #atlas-sidebar {width:255px;padding:8px;}
+        #map_3eb3a515829d8f3d5c970d8625a01afe {
+            left:279px !important;
+            width:calc(100% - 290px) !important;
+        }
+    }
+
+    @media(max-width:500px) {
+        #atlas-header strong {font-size:11px;}
+        #atlas-sidebar {
+            top:58%;
+            bottom:6px;
+            width:calc(100% - 24px);
+        }
+        #map_3eb3a515829d8f3d5c970d8625a01afe {
+            left:12px !important;
+            top:78px !important;
+            width:calc(100% - 24px) !important;
+            height:calc(58% - 90px) !important;
+        }
+    }
+
+    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3eb3a515829d8f3d5c970d8625a01afe {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+
+
+
+
+
+
+
+
+
+
+<style id="atlas-refinement-css">
+
+html,body {
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden !important;
+}
+
+body.atlas-ready {
+    --sidebar-width:clamp(240px,30vw,340px);
+}
+
+body.atlas-ready.atlas-embedded #atlas-header {
+    display:none !important;
+}
+
+body.atlas-ready #atlas-layout {
+    position:fixed;
+    inset:12px;
+    display:grid;
+    grid-template-columns:var(--sidebar-width) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    gap:12px;
+    min-width:0;
+    min-height:0;
+}
+
+body.atlas-ready.atlas-standalone-state #atlas-layout {
+    top:78px;
+}
+
+body.atlas-ready #atlas-sidebar,
+body.atlas-ready #atlas-final-sidebar {
+    position:relative !important;
+    inset:auto !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0;
+    min-height:0;
+    max-width:100%;
+    box-sizing:border-box;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    scrollbar-width:thin;
+    padding:12px !important;
+    overflow-wrap:anywhere;
+}
+
+body.atlas-ready
+#map_3eb3a515829d8f3d5c970d8625a01afe:not(.leaflet-fullscreen-on):not(:fullscreen) {
+    position:relative !important;
+    inset:auto !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0;
+    min-height:0;
+    border-radius:14px;
+    overflow:hidden;
+}
+
+body.atlas-ready #map_3eb3a515829d8f3d5c970d8625a01afe.leaflet-fullscreen-on,
+body.atlas-ready #map_3eb3a515829d8f3d5c970d8625a01afe:fullscreen {
+    position:fixed !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+    z-index:10000 !important;
+    border-radius:0 !important;
+}
+
+body.atlas-ready.atlas-sidebar-hidden #atlas-layout {
+    grid-template-columns:minmax(0,1fr);
+}
+
+body.atlas-ready.atlas-sidebar-hidden #atlas-sidebar,
+body.atlas-ready.atlas-sidebar-hidden #atlas-final-sidebar {
+    display:none !important;
+}
+
+body.atlas-ready #atlas-sidebar select,
+body.atlas-ready #atlas-final-sidebar select {
+    max-width:100%;
+    min-width:0;
+    font-size:12px;
+}
+
+.atlas-map-toolbar {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    background:white;
+    padding:8px;
+    border-radius:9px;
+    box-shadow:0 2px 12px #0002;
+    font-family:Arial,sans-serif;
+    max-width:170px;
+}
+
+.atlas-map-toolbar select,
+.atlas-map-toolbar button {
+    width:100%;
+    margin:0;
+    padding:7px 9px;
+    border:1px solid #D4DFE3;
+    border-radius:6px;
+    font-size:11px;
+    background:white;
+    color:#203B49;
+    cursor:pointer;
+}
+
+.atlas-map-toolbar button {
+    background:#203B49;
+    color:white;
+    font-weight:600;
+}
+
+.atlas-map-toolbar label {
+    font-size:10px;
+    font-weight:700;
+    color:#526770;
+    margin:0;
+}
+
+.atlas-map-toolbar small {
+    font-size:10px;
+    color:#7B3342;
+    line-height:1.3;
+}
+
+.atlas-territory-note {
+    background:#EAF1F2;
+    border:1px solid #D4DFE3;
+    border-radius:10px;
+    padding:12px;
+    margin:12px 0;
+    font-size:13px;
+    line-height:1.5;
+    color:#203B49;
+}
+
+@media(max-width:520px) {
+.atlas-stats strong,
+.stat-grid strong {
+    font-size:clamp(17px, 1.65vw, 25px) !important;
+    white-space:nowrap !important;
+    overflow-wrap:normal !important;
+    font-variant-numeric:tabular-nums;
+}
+
+.atlas-stats > div,
+.stat-grid > div {
+    padding:10px 8px !important;
+    min-width:0;
+}
+
+.atlas-stats,
+.stat-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.atlas-stats small,
+.stat-grid small {
+    font-size:11px;
+    line-height:1.4;
+}
+
+    body.atlas-ready #atlas-layout {
+        grid-template-columns:minmax(0,1fr);
+        grid-template-rows:minmax(0,58fr) minmax(0,42fr);
+        gap:8px;
+        inset:8px;
+    }
+
+    body.atlas-ready.atlas-standalone-state #atlas-layout {
+        top:78px;
+    }
+
+    body.atlas-ready
+    #map_3eb3a515829d8f3d5c970d8625a01afe:not(.leaflet-fullscreen-on):not(:fullscreen) {
+        grid-row:1;
+        grid-column:1;
+    }
+
+    body.atlas-ready #atlas-sidebar,
+    body.atlas-ready #atlas-final-sidebar {
+        grid-row:2;
+        grid-column:1;
+    }
+
+    body.atlas-ready.atlas-sidebar-hidden #atlas-layout {
+        grid-template-rows:minmax(0,1fr);
+    }
+}
+
+</style>
+
+</head>
+<body>
+    
+    
+    <header id="atlas-header">
+        <div>
+            <strong>PROFESSIONAL ATHLETE ATLAS</strong>
+            <small>Geography, opportunity and neighbourhood conditions</small>
+        </div>
+        <nav>
+            <a href="../National_Explorer.html">National explorer</a>
+            <span class="active-tab">State explorer</span>
+        </nav>
+    </header>
+
+    <aside id="atlas-sidebar">
+
+        <div class="eyebrow">REGIONAL EXPLORER · 2026</div>
+        <h1>American Samoa</h1>
+
+        <label>State or territory</label>
+        <select id="atlas-jurisdiction"><optgroup label="Northeast"><option value="09" >Connecticut</option><option value="23" >Maine</option><option value="25" >Massachusetts</option><option value="33" >New Hampshire</option><option value="34" >New Jersey</option><option value="36" >New York</option><option value="42" >Pennsylvania</option><option value="44" >Rhode Island</option><option value="50" >Vermont</option></optgroup><optgroup label="Midwest"><option value="17" >Illinois</option><option value="18" >Indiana</option><option value="19" >Iowa</option><option value="20" >Kansas</option><option value="26" >Michigan</option><option value="27" >Minnesota</option><option value="29" >Missouri</option><option value="31" >Nebraska</option><option value="38" >North Dakota</option><option value="39" >Ohio</option><option value="46" >South Dakota</option><option value="55" >Wisconsin</option></optgroup><optgroup label="South"><option value="01" >Alabama</option><option value="05" >Arkansas</option><option value="10" >Delaware</option><option value="11" >District of Columbia</option><option value="12" >Florida</option><option value="13" >Georgia</option><option value="21" >Kentucky</option><option value="22" >Louisiana</option><option value="24" >Maryland</option><option value="28" >Mississippi</option><option value="37" >North Carolina</option><option value="40" >Oklahoma</option><option value="45" >South Carolina</option><option value="47" >Tennessee</option><option value="48" >Texas</option><option value="51" >Virginia</option><option value="54" >West Virginia</option></optgroup><optgroup label="West"><option value="02" >Alaska</option><option value="04" >Arizona</option><option value="06" >California</option><option value="08" >Colorado</option><option value="15" >Hawaii</option><option value="16" >Idaho</option><option value="30" >Montana</option><option value="32" >Nevada</option><option value="35" >New Mexico</option><option value="41" >Oregon</option><option value="49" >Utah</option><option value="53" >Washington</option><option value="56" >Wyoming</option></optgroup><optgroup label="Territories"><option value="60" selected>American Samoa</option></optgroup></select>
+
+        <div class="stat-grid">
+            <div><strong>1</strong><small>Schools</small></div>
+            <div><strong>1</strong>
+                <small>Athletes</small></div>
+            <div><strong>0</strong>
+                <small>NBA</small></div>
+            <div><strong>1</strong>
+                <small>NFL</small></div>
+        </div>
+
+        <section class="dark-panel">
+
+            <label>Neighbourhood indicator</label>
+
+            <select id="atlas-indicator">
+                <option value="Poverty_Pct">Poverty rate</option>
+                <option value="Median_Income">Median household income</option>
+                <option value="Education_Pct">Educational disadvantage</option>
+                <option value="Population_Density">Population density</option>
+                <option value="Athlete_Count">Athlete concentration</option>
+                <option value="none">No choropleth</option>
+            </select>
+
+            <div id="atlas-legend"></div>
+
+            <label>Tract opacity</label>
+            <input id="atlas-opacity" type="range"
+                   min="0" max="100" value="65">
+
+            <label>Estimate reliability</label>
+            <select id="atlas-quality">
+                <option value="all">Show all estimates</option>
+                <option value="reliable">Reliable estimates only</option>
+            </select>
+
+        </section>
+
+        <section class="panel">
+
+            <h3>Explore athletes</h3>
+
+            <label>Sport</label>
+            <select id="atlas-sport">
+                <option value="both">NBA and NFL</option>
+                <option value="nba">NBA</option>
+                <option value="nfl">NFL</option>
+            </select>
+
+            <label>Minimum athletes per school</label>
+            <select id="atlas-minimum">
+                <option value="1">1 or more</option>
+                <option value="2">2 or more</option>
+                <option value="3">3 or more</option>
+                <option value="5">5 or more</option>
+                <option value="10">10 or more</option>
+            </select>
+
+            <label>Marker size</label>
+            <input id="atlas-marker-size" type="range"
+                   min="60" max="180" value="100">
+
+            <div class="sport-legend">
+                <span style="color:#2166AC">● NBA</span>
+                <span style="color:#287D70">● NFL</span>
+                <span style="color:#794B9D">● Both</span>
+            </div>
+
+            <div id="atlas-visible"></div>
+
+            <label>Find a player or school</label>
+            <input id="atlas-search" placeholder="Enter a name">
+            <div id="atlas-results"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h3>Geographical navigation</h3>
+
+            <label>Zoom to county</label>
+            <select id="atlas-county">
+                <option value="">Select county</option>
+                
+            </select>
+
+            <label>Zoom to metropolitan area</label>
+            <select id="atlas-metro">
+                <option value="">Select urban area</option>
+                
+            </select>
+
+            <label>Basemap</label>
+            <select id="atlas-basemap">
+                <option>Positron</option>
+                <option>Voyager</option>
+                <option>Dark Matter</option>
+                <option>OpenStreetMap</option>
+            </select>
+
+            <button id="atlas-reset">Reset map and filters</button>
+
+        </section>
+
+        <section class="panel">
+            <h3>State representation</h3>
+            <div class="stat-grid">
+                <div><strong>N/A</strong><small>NBA LQ</small></div>
+                <div><strong>N/A</strong><small>NFL LQ</small></div>
+            </div>
+            <small>1.0× indicates proportional representation
+            relative to contemporary population.</small>
+        </section>
+
+        <section class="panel">
+            <h3>Neighbourhood comparisons</h3>
+            Comparable ACS tract estimates unavailable.
+        </section>
+
+        <section class="panel" id="atlas-profile">
+            <h3>Census tract profile</h3>
+            Select a tract on the map to inspect its characteristics.
+        </section>
+
+        <p class="method-note">
+            ACS 2020–2024 five-year estimates.
+            School locations do not establish athletes' personal
+            socioeconomic backgrounds. County and metropolitan controls
+            change the map view, not the statewide comparison statistics.
+        </p>
+
+    </aside>
+    
+    
+            <div class="folium-map" id="map_3eb3a515829d8f3d5c970d8625a01afe" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3eb3a515829d8f3d5c970d8625a01afe = L.map(
+                "map_3eb3a515829d8f3d5c970d8625a01afe",
+                {
+                    center: [-14.28, -170.7],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_3eb3a515829d8f3d5c970d8625a01afe);
+
+            
+
+        
+    
+            var tile_layer_20783d5824966f294219ff07bcfe684f = L.tileLayer(
+                "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=cb1_4kgt_1_281dc363bd10287d093154e4",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors \u00a9 CARTO",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_20783d5824966f294219ff07bcfe684f.addTo(map_3eb3a515829d8f3d5c970d8625a01afe);
+        
+    
+            var tile_layer_50f1e0bbadfb98cec721ee8443f271bc = L.tileLayer(
+                "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_4kgt_1_281dc363bd10287d093154e4",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors \u00a9 CARTO",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_548036092d85f06226faa1d3d8255665 = L.tileLayer(
+                "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_4kgt_1_281dc363bd10287d093154e4",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors \u00a9 CARTO",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_912d517ae6a8d2fd290d256e9f55d225 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var pane_2df4beab1c73123d19adb4ac04229b87 = map_3eb3a515829d8f3d5c970d8625a01afe.createPane(
+                "schoolPane");
+            pane_2df4beab1c73123d19adb4ac04229b87.style.zIndex = 650;
+            
+                pane_2df4beab1c73123d19adb4ac04229b87.style.pointerEvents = 'none';
+            
+        
+    
+            var circle_marker_7c137b371b99d00ab79e362c87468b64 = L.circleMarker(
+                [-14.329707, -170.717715],
+                {"bubblingMouseEvents": true, "color": "#FFFFFF", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#287D70", "fillOpacity": 0.92, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.5, "stroke": true, "weight": 1}
+            ).addTo(map_3eb3a515829d8f3d5c970d8625a01afe);
+        
+    
+        var popup_396afc7fd35c75891e3e1f2ab831da1c = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_2d5722debdf9ca5be205e93980ff8674 = $(`<div id="html_2d5722debdf9ca5be205e93980ff8674" style="width: 100.0%; height: 100.0%;">     <div style="         font-family:Arial,sans-serif;         font-size:13px;         width:340px;         max-width:75vw;         max-height:460px;         overflow-y:auto;         color:#20332F;     ">          <h3 style="margin:0 0 4px;">Tafuna</h3>          <div style="color:#666;margin-bottom:12px;">             Pago Pago, American Samoa         </div>          <div style="             background:#F0F4F3;             padding:10px;             border-radius:5px;         ">             <b>1 associated athletes</b><br>             NBA: 0 |             NFL: 1         </div>          <h4 style="color:#2166AC;margin-bottom:5px;">             NBA players         </h4>          None recorded          <h4 style="color:#287D70;margin-bottom:5px;">             NFL players         </h4>          Frankie Luvu          <h4 style="margin-bottom:5px;">             Neighbourhood socioeconomic conditions         </h4>          <table style="             width:100%;             border-collapse:collapse;             font-size:12px;             background:#F7F8F8;         ">                      <tr>             <td style="padding:5px;">Poverty</td>             <td style="padding:5px;">Unavailable</td>         </tr>                  <tr>             <td style="padding:5px;">Median household income</td>             <td style="padding:5px;">Unavailable</td>         </tr>                  <tr>             <td style="padding:5px;">Educational disadvantage</td>             <td style="padding:5px;">Unavailable</td>         </tr>                  <tr>             <td style="padding:5px;">Population density</td>             <td style="padding:5px;">Unavailable</td>         </tr>                  </table>          <p style="font-size:11px;color:#666;">             Supplementary territory; no comparable tract data<br>             ACS 2020–2024 five-year estimates.<br>             Conditions describe school neighbourhoods,             not individual athlete backgrounds.         </p>          <p><a href="../National_Explorer.html">National explorer</a></p>      </div>     </div>`)[0];
+                popup_396afc7fd35c75891e3e1f2ab831da1c.setContent(html_2d5722debdf9ca5be205e93980ff8674);
+            
+        
+
+        circle_marker_7c137b371b99d00ab79e362c87468b64.bindPopup(popup_396afc7fd35c75891e3e1f2ab831da1c)
+        ;
+
+        
+    
+    
+            circle_marker_7c137b371b99d00ab79e362c87468b64.bindTooltip(
+                `<div>
+                     <b>Tafuna</b><br>NBA: 0 | NFL: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+
+    (function(){
+
+        const map = map_3eb3a515829d8f3d5c970d8625a01afe;
+        const tracts = null;
+        const indicators = {"Poverty_Pct": {"name": "Neighbourhood poverty", "unit": "%", "quality": "Poverty_Quality", "breaks": [5, 10, 20, 30], "labels": ["Below 5%", "5\u2013\u003c10%", "10\u2013\u003c20%", "20\u2013\u003c30%", "30%+"], "colours": ["#F4EDE3", "#E7CDA9", "#D4A36B", "#B87540", "#854321"]}, "Median_Income": {"name": "Median household income", "unit": "$", "quality": "Income_Quality", "breaks": [50000, 75000, 100000, 150000], "labels": ["Below $50k", "$50\u2013\u003c75k", "$75\u2013\u003c100k", "$100\u2013\u003c150k", "$150k+"], "colours": ["#F0F5EC", "#C9DFC4", "#8DBB9B", "#428B79", "#175A50"]}, "Education_Pct": {"name": "Educational disadvantage", "unit": "%", "quality": "Education_Quality", "breaks": [5, 10, 20, 30], "labels": ["Below 5%", "5\u2013\u003c10%", "10\u2013\u003c20%", "20\u2013\u003c30%", "30%+"], "colours": ["#F3EBF6", "#DEC5E6", "#BD93CC", "#905EAC", "#5C337C"]}, "Population_Density": {"name": "Population density", "unit": " residents/km\u00b2", "quality": "Density_Quality", "breaks": [100, 500, 1500, 3000, 6000], "labels": ["Below 100", "100\u2013\u003c500", "500\u2013\u003c1,500", "1,500\u2013\u003c3,000", "3,000\u2013\u003c6,000", "6,000+"], "colours": ["#F4F3EE", "#DCE8E8", "#B4D0D5", "#80AAB6", "#477687", "#254D62"]}, "Athlete_Count": {"name": "Mapped athletes per Census tract", "unit": " athletes", "quality": null, "breaks": [1, 2, 5, 10], "labels": ["None mapped", "1", "2\u20134", "5\u20139", "10+"], "colours": ["#F1F2F2", "#EBCB9F", "#DCA266", "#A84B36", "#702537"]}};
+        const qualityColours = {"High uncertainty": "#A8ADB2", "Missing estimate": "#E1D5E9", "Reliability unavailable": "#E4C8A8"};
+        const metros = {};
+        const markers = [{marker:circle_marker_7c137b371b99d00ab79e362c87468b64,"school": "Tafuna", "city": "Pago Pago", "nba": 0, "nfl": 1, "colour": "#287D70", "players": ["Frankie Luvu"]}];
+        const basemaps = { "Positron":tile_layer_20783d5824966f294219ff07bcfe684f,
+"Voyager":tile_layer_50f1e0bbadfb98cec721ee8443f271bc,
+"Dark Matter":tile_layer_548036092d85f06226faa1d3d8255665,
+"OpenStreetMap":tile_layer_912d517ae6a8d2fd290d256e9f55d225 };
+        const territorial = true;
+
+        const $ = id => document.getElementById("atlas-" + id);
+
+        const escapeText = value => String(value ?? "")
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;");
+
+        const normalise = value => String(value)
+            .normalize("NFKD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g," ")
+            .trim();
+
+        function estimateStatus(p, field){
+
+            const cfg = indicators[field];
+            const value = p[field];
+
+            if(value === null || value === undefined || value < 0)
+                return "Missing estimate";
+
+            if(!cfg.quality) return "Reliable";
+
+            const quality = p[cfg.quality];
+
+            if(quality === "CV below 40") return "Reliable";
+            if(quality === "CV 40 or higher") return "High uncertainty";
+            if(quality === "Missing estimate") return "Missing estimate";
+
+            return "Reliability unavailable";
+        }
+
+        function formatValue(value, cfg){
+
+            if(value === null || value === undefined || value < 0)
+                return "Unavailable";
+
+            if(cfg.unit === "$")
+                return "$" + Math.round(value).toLocaleString();
+
+            if(cfg.unit === "%")
+                return Number(value).toFixed(1) + "%";
+
+            return Math.round(value).toLocaleString() + cfg.unit;
+        }
+
+        function tractStyle(feature){
+
+            const field = $("indicator").value;
+
+            if(field === "none")
+                return {opacity:0,fillOpacity:0};
+
+            const cfg = indicators[field];
+            const p = feature.properties;
+            const status = estimateStatus(p,field);
+            const opacity = Number($("opacity").value)/100;
+
+            if(status !== "Reliable"){
+
+                if($("quality").value === "reliable")
+                    return {opacity:0,fillOpacity:0};
+
+                return {
+                    fillColor:qualityColours[status],
+                    fillOpacity:opacity,
+                    color:"#FFFFFF",
+                    weight:0.35,
+                    opacity:0.8
+                };
+            }
+
+            let index = cfg.breaks.findIndex(b => p[field] < b);
+
+            if(index < 0) index = cfg.colours.length-1;
+
+            return {
+                fillColor:cfg.colours[index],
+                fillOpacity:opacity,
+                color:"#FFFFFF",
+                weight:0.35,
+                opacity:0.8
+            };
+        }
+
+        function legendRow(colour,label){
+
+            return `<div class="legend-row">
+                <span class="swatch" style="background:${colour}"></span>
+                ${escapeText(label)}</div>`;
+        }
+
+        function updateTracts(){
+
+            if(!tracts){
+
+                $("legend").textContent =
+                    "Comparable Census tract data unavailable.";
+                return;
+            }
+
+            const field = $("indicator").value;
+
+            if(field === "none"){
+
+                if(map.hasLayer(tracts)) map.removeLayer(tracts);
+
+                $("legend").textContent = "School locations only";
+                return;
+            }
+
+            if(!map.hasLayer(tracts)) tracts.addTo(map);
+
+            tracts.setStyle(tractStyle);
+
+            const cfg = indicators[field];
+
+            let legend = "<br><b>" + escapeText(cfg.name) + "</b>";
+
+            cfg.labels.forEach((label,i) => {
+                legend += legendRow(cfg.colours[i],label);
+            });
+
+            if(cfg.quality && $("quality").value === "all"){
+
+                legend += legendRow(
+                    qualityColours["High uncertainty"],"CV ≥ 40%"
+                );
+
+                legend += legendRow(
+                    qualityColours["Missing estimate"],"Missing estimate"
+                );
+
+                legend += legendRow(
+                    qualityColours["Reliability unavailable"],
+                    "Reliability unavailable"
+                );
+            }
+
+            $("legend").innerHTML = legend;
+        }
+
+        if(tracts){
+
+            tracts.eachLayer(layer => {
+
+                const p = layer.feature.properties;
+
+                layer.bindTooltip(() => {
+
+                    const field = $("indicator").value;
+
+                    if(field === "none") return "Census tract " + p.GEOID;
+
+                    return "<b>Census tract " + p.GEOID + "</b><br>" +
+                        escapeText(indicators[field].name) + ": " +
+                        formatValue(p[field],indicators[field]) +
+                        "<br>" + estimateStatus(p,field);
+
+                },{sticky:true});
+
+                layer.on("click",function(){
+
+                    let profile = "<h3>Census tract profile</h3>" +
+                        "<b>" + p.GEOID + "</b><br><br>";
+
+                    Object.entries(indicators).forEach(([field,cfg]) => {
+
+                        profile += "<b>" + escapeText(cfg.name) + "</b><br>" +
+                            formatValue(p[field],cfg) +
+                            "<br><small>" + estimateStatus(p,field) +
+                            "</small><br><br>";
+                    });
+
+                    profile += "NBA: " + p.NBA_Count +
+                        " | NFL: " + p.NFL_Count;
+
+                    $("profile").innerHTML = profile;
+                    $("profile").scrollIntoView({block:"nearest"});
+                });
+            });
+        }
+
+        function selectedCount(record){
+
+            const sport = $("sport").value;
+
+            if(sport === "nba") return record.nba;
+            if(sport === "nfl") return record.nfl;
+
+            return record.nba + record.nfl;
+        }
+
+        function updateMarkers(){
+
+            let schools = 0;
+            let athletes = 0;
+
+            const minimum = Number($("minimum").value);
+            const factor = Number($("marker-size").value)/100;
+
+            markers.forEach(record => {
+
+                const count = selectedCount(record);
+
+                if(count < minimum){
+
+                    map.removeLayer(record.marker);
+                    return;
+                }
+
+                if(!map.hasLayer(record.marker))
+                    record.marker.addTo(map);
+
+                const sport = $("sport").value;
+
+                record.marker.setStyle({
+                    fillColor:sport === "nba" ? "#2166AC" :
+                              sport === "nfl" ? "#287D70" : record.colour
+                });
+
+                record.marker.setRadius(
+                    Math.min(16,3.5*Math.sqrt(count))*factor
+                );
+
+                schools++;
+                athletes += count;
+            });
+
+            $("visible").textContent =
+                schools.toLocaleString() + " visible schools · " +
+                athletes.toLocaleString() + " selected athletes";
+        }
+
+        markers.forEach(record => {
+
+            record.key = normalise(
+                record.school + " " + record.city + " " +
+                record.players.join(" ")
+            );
+        });
+
+        $("search").addEventListener("input",function(){
+
+            const results = $("results");
+            results.replaceChildren();
+
+            const query = normalise(this.value);
+
+            if(query.length < 2) return;
+
+            const tokens = query.split(" ");
+
+            const matches = markers.filter(
+                record => tokens.every(token => record.key.includes(token))
+            ).slice(0,15);
+
+            if(!matches.length){
+
+                results.textContent = "No matching mapped schools.";
+                return;
+            }
+
+            matches.forEach(record => {
+
+                const button = document.createElement("button");
+
+                const names = record.players.filter(name =>
+                    tokens.every(token => normalise(name).includes(token))
+                );
+
+                button.textContent = (
+                    names.length ? names.join(", ") + " — " : ""
+                ) + record.school + ", " + record.city;
+
+                button.onclick = () => {
+
+                    $("sport").value = "both";
+                    $("minimum").value = "1";
+
+                    updateMarkers();
+
+                    map.setView(record.marker.getLatLng(),14);
+                    record.marker.openPopup();
+
+                    results.replaceChildren();
+                };
+
+                results.appendChild(button);
+            });
+        });
+
+        ["indicator","opacity","quality"].forEach(id => {
+            $(id).addEventListener("input",updateTracts);
+        });
+
+        ["sport","minimum","marker-size"].forEach(id => {
+            $(id).addEventListener("input",updateMarkers);
+        });
+
+        $("jurisdiction").addEventListener("change",function(){
+
+            window.location.href = "state_" + this.value + ".html";
+        });
+
+        $("county").addEventListener("change",function(){
+
+            if(!tracts || !this.value) return;
+
+            const bounds = L.latLngBounds([]);
+
+            tracts.eachLayer(layer => {
+
+                if(layer.feature.properties.County_FIPS === this.value)
+                    bounds.extend(layer.getBounds());
+            });
+
+            if(bounds.isValid()) map.fitBounds(bounds);
+        });
+
+        $("metro").addEventListener("change",function(){
+
+            if(metros[this.value])
+                map.setView(metros[this.value],10);
+        });
+
+        $("basemap").addEventListener("change",function(){
+
+            Object.values(basemaps).forEach(layer => map.removeLayer(layer));
+
+            basemaps[this.value].addTo(map);
+        });
+
+        let initialCentre;
+        let initialZoom;
+
+        $("reset").addEventListener("click",function(){
+
+            $("indicator").value = territorial ? "none" : "Poverty_Pct";
+            $("opacity").value = "65";
+            $("quality").value = "all";
+            $("sport").value = "both";
+            $("minimum").value = "1";
+            $("marker-size").value = "100";
+            $("search").value = "";
+            $("county").value = "";
+            $("metro").value = "";
+
+            $("results").replaceChildren();
+
+            updateTracts();
+            updateMarkers();
+
+            map.closePopup();
+
+            if(initialCentre)
+                map.setView(initialCentre,initialZoom);
+        });
+
+        if(territorial){
+
+            $("indicator").value = "none";
+
+            ["indicator","opacity","quality","county","metro"].forEach(id => {
+                $(id).disabled = true;
+            });
+        }
+
+        updateTracts();
+        updateMarkers();
+
+        requestAnimationFrame(() => {
+
+            map.invalidateSize();
+
+            initialCentre = map.getCenter();
+            initialZoom = map.getZoom();
+        });
+
+        new ResizeObserver(() => map.invalidateSize())
+            .observe(map.getContainer());
+
+    })();
+
+    
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_3eb3a515829d8f3d5c970d8625a01afe);
+        
+</script>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="atlas-refinement-js">
+
+window.addEventListener("load", function(){
+
+    const mapElement = document.querySelector(".folium-map");
+
+    const map = mapElement && window[mapElement.id];
+
+    const $ = id => document.getElementById(id);
+
+    const sidebar =
+        $("atlas-final-sidebar") || $("atlas-sidebar");
+
+    if(!map || !sidebar) return;
+
+    const national = Boolean($("atlas-final-sidebar"));
+
+    const territorial = /state_60\.html$/.test(
+        location.pathname
+    );
+
+    let embedded = false;
+
+    try {
+
+        embedded =
+            window.parent !== window &&
+            Boolean(
+                window.parent.document.getElementById(
+                    "atlas-frame"
+                )
+            );
+
+    } catch(e) {}
+
+    // Place the map and sidebar inside one CSS grid
+    const layout = document.createElement("div");
+
+    layout.id = "atlas-layout";
+
+    document.body.appendChild(layout);
+
+    layout.append(sidebar,mapElement);
+
+    if(embedded){
+
+        document.body.classList.add("atlas-embedded");
+
+    } else if(!national){
+
+        document.body.classList.add(
+            "atlas-standalone-state"
+        );
+    }
+
+    document.body.classList.add("atlas-ready");
+
+    // Hide redundant controls without deleting their functionality
+    function hideField(id){
+
+        const field = $(id);
+
+        if(!field) return;
+
+        field.style.display = "none";
+
+        const label =
+            document.querySelector(
+                'label[for="'+id+'"]'
+            ) || field.previousElementSibling;
+
+        if(label && label.tagName === "LABEL"){
+
+            label.style.display = "none";
+        }
+    }
+
+    if(embedded){
+
+        if(national){
+
+            hideField("final-region");
+            hideField("atlas-state");
+
+        } else {
+
+            hideField("atlas-jurisdiction");
+        }
+    }
+
+    // Prioritise the player search
+    if(national){
+
+        const search = $("atlas-search-host");
+
+        const stats = sidebar.querySelector(".atlas-stats");
+
+        if(search && stats && search.closest(".atlas-card")){
+
+            stats.after(search.closest(".atlas-card"));
+        }
+    }
+
+    // Explain unavailable comparable territorial data
+    if(territorial){
+
+        const panel = $("atlas-indicator")?.closest(
+            ".dark-panel"
+        );
+
+        if(panel){
+
+            panel.style.display = "none";
+
+            const note = document.createElement("div");
+
+            note.className = "atlas-territory-note";
+
+            note.innerHTML = `
+                <strong>Supplementary territorial coverage</strong>
+
+                <p>
+                    Comparable 2020–2024 ACS tract estimates
+                    are unavailable for American Samoa.
+                </p>
+
+                School locations, players and sport counts
+                remain available.
+            `;
+
+            panel.after(note);
+        }
+
+        hideField("atlas-county");
+        hideField("atlas-metro");
+
+        if($("atlas-profile")){
+
+            $("atlas-profile").style.display = "none";
+        }
+    }
+
+    // Recover the original Folium basemaps
+    const bases = new Map();
+
+    function register(layer){
+
+        if(!(layer instanceof L.TileLayer)) return;
+
+        const url = String(layer._url || "");
+
+        let name = null;
+
+        if(/light_all/i.test(url)){
+
+            name = "CARTO Positron – light";
+
+        } else if(/dark_all/i.test(url)){
+
+            name = "CARTO Dark Matter";
+
+        } else if(/voyager/i.test(url)){
+
+            name = "CARTO Voyager";
+
+        } else if(/tile\.openstreetmap\.org/i.test(url)){
+
+            name = "OpenStreetMap – streets";
+        }
+
+        if(name && !bases.has(name)){
+
+            bases.set(name,layer);
+        }
+    }
+
+    Object.keys(window)
+        .filter(key => key.startsWith("tile_layer_"))
+        .forEach(key => register(window[key]));
+
+    map.eachLayer(register);
+
+    // Add the additional MapTiler basemaps
+    const extras = [{"name": "Satellite imagery", "url": "https://api.maptiler.com/maps/satellite-v4/256/{z}/{x}/{y}.png?key=bZmzOYeACOjZrbNHBNi3", "attribution": "\u003ca href=\"https://www.maptiler.com/copyright/\" target=\"_blank\" rel=\"noopener\">\u00a9 MapTiler\u003c/a> \u00b7 \u003ca href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">\u00a9 OpenStreetMap contributors\u003c/a>"}, {"name": "Satellite + roads and labels", "url": "https://api.maptiler.com/maps/hybrid-v4/256/{z}/{x}/{y}.png?key=bZmzOYeACOjZrbNHBNi3", "attribution": "\u003ca href=\"https://www.maptiler.com/copyright/\" target=\"_blank\" rel=\"noopener\">\u00a9 MapTiler\u003c/a> \u00b7 \u003ca href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">\u00a9 OpenStreetMap contributors\u003c/a>"}, {"name": "Topographic", "url": "https://api.maptiler.com/maps/topo-v4/256/{z}/{x}/{y}.png?key=bZmzOYeACOjZrbNHBNi3", "attribution": "\u003ca href=\"https://www.maptiler.com/copyright/\" target=\"_blank\" rel=\"noopener\">\u00a9 MapTiler\u003c/a> \u00b7 \u003ca href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">\u00a9 OpenStreetMap contributors\u003c/a>"}, {"name": "Terrain / shaded relief", "url": "https://api.maptiler.com/maps/landscape-v4/256/{z}/{x}/{y}.png?key=bZmzOYeACOjZrbNHBNi3", "attribution": "\u003ca href=\"https://www.maptiler.com/copyright/\" target=\"_blank\" rel=\"noopener\">\u00a9 MapTiler\u003c/a> \u00b7 \u003ca href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">\u00a9 OpenStreetMap contributors\u003c/a>"}, {"name": "Detailed streets", "url": "https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=bZmzOYeACOjZrbNHBNi3", "attribution": "\u003ca href=\"https://www.maptiler.com/copyright/\" target=\"_blank\" rel=\"noopener\">\u00a9 MapTiler\u003c/a> \u00b7 \u003ca href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">\u00a9 OpenStreetMap contributors\u003c/a>"}];
+
+    extras.forEach(item => {
+
+        bases.set(
+
+            item.name,
+
+            L.tileLayer(item.url, {
+                attribution:item.attribution,
+                maxZoom:20,
+                maxNativeZoom:19
+            })
+        );
+    });
+
+    // Display MapTiler branding when required
+    const maptilerLogo = L.control({
+        position:"bottomleft"
+    });
+
+    maptilerLogo.onAdd = function(){
+
+        const link = L.DomUtil.create("a");
+
+        link.href = "https://www.maptiler.com/";
+        link.target = "_blank";
+        link.rel = "noopener";
+
+        const img = document.createElement("img");
+
+        img.src =
+            "https://api.maptiler.com/resources/logo.svg";
+
+        img.alt = "MapTiler";
+
+        img.style.cssText = `
+            width:90px;
+            height:auto;
+            background:white;
+            border-radius:3px;
+            padding:3px;
+        `;
+
+        link.appendChild(img);
+
+        L.DomEvent.disableClickPropagation(link);
+
+        return link;
+    };
+
+    let logoVisible = false;
+
+    function updateLogo(name){
+
+        const needed = extras.some(
+            item => item.name === name
+        );
+
+        if(needed && !logoVisible){
+
+            maptilerLogo.addTo(map);
+            logoVisible = true;
+        }
+
+        if(!needed && logoVisible){
+
+            maptilerLogo.remove();
+            logoVisible = false;
+        }
+    }
+
+    // Create permanently accessible map controls
+    const toolbar = L.control({
+        position:"topright"
+    });
+
+    toolbar.onAdd = function(){
+
+        const panel = L.DomUtil.create(
+            "div",
+            "atlas-map-toolbar"
+        );
+
+        const label = document.createElement("label");
+
+        label.textContent = "BASEMAP";
+
+        const selector = document.createElement("select");
+
+        selector.setAttribute(
+            "aria-label",
+            "Choose basemap"
+        );
+
+        const status = document.createElement("small");
+
+        status.setAttribute("role","status");
+
+        const toggle = document.createElement("button");
+
+        toggle.textContent = "Hide sidebar";
+
+        toggle.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        panel.append(
+            label,
+            selector,
+            status,
+            toggle
+        );
+
+        let selected = null;
+
+        bases.forEach((layer,name) => {
+
+            const option = document.createElement("option");
+
+            option.value = name;
+            option.textContent = name;
+
+            selector.appendChild(option);
+
+            if(map.hasLayer(layer)){
+
+                selected = name;
+            }
+
+            layer.on("tileerror", function(){
+
+                if(selector.value === name){
+
+                    status.textContent =
+                        "Tiles unavailable. Try another basemap.";
+                }
+            });
+
+        });
+
+        if(selected){
+
+            selector.value = selected;
+        }
+
+        selector.onchange = function(){
+
+            status.textContent = "";
+
+            const target = bases.get(this.value);
+
+            if(!target) return;
+
+            bases.forEach(layer => {
+
+                if(layer !== target && map.hasLayer(layer)){
+
+                    map.removeLayer(layer);
+                }
+            });
+
+            if(!map.hasLayer(target)){
+
+                target.addTo(map);
+            }
+
+            updateLogo(this.value);
+        };
+
+        // Retain original controls as fallback if needed
+        if(bases.size >= 4){
+
+            if(national){
+
+                const host = $("atlas-basemap-host");
+
+                if(host?.closest(".atlas-card")){
+
+                    host.closest(".atlas-card")
+                        .style.display = "none";
+                }
+
+            } else {
+
+                hideField("atlas-basemap");
+            }
+        }
+
+        if(!bases.size){
+
+            selector.disabled = true;
+
+            status.textContent =
+                "Use the original basemap controls.";
+        }
+
+        // Collapse or restore the sidebar
+        toggle.onclick = function(){
+
+            const hidden = document.body.classList.toggle(
+                "atlas-sidebar-hidden"
+            );
+
+            toggle.textContent = hidden
+                ? "Show sidebar"
+                : "Hide sidebar";
+
+            toggle.setAttribute(
+                "aria-expanded",
+                String(!hidden)
+            );
+
+            requestAnimationFrame(() => {
+
+                map.invalidateSize({
+                    pan:false
+                });
+            });
+        };
+
+        L.DomEvent.disableClickPropagation(panel);
+
+        L.DomEvent.disableScrollPropagation(panel);
+
+        return panel;
+    };
+
+    toolbar.addTo(map);
+
+    // Fit geography after the layout has acquired its dimensions
+    map.options.zoomSnap = 0.25;
+    map.options.zoomDelta = 0.5;
+
+    function fitInitialView(){
+
+        map.invalidateSize({
+            pan:false
+        });
+
+        let bounds = null;
+
+        if(national){
+
+            bounds = [[24,-125],[49.5,-66.5]];
+
+            if(embedded){
+
+                try {
+
+                    const region =
+                        window.parent.document.getElementById(
+                            "region"
+                        )?.value;
+
+                    const regions = {"Contiguous United States": [[24, -125], [49.5, -66.5]], "Northeast": [[38.8, -80.7], [47.6, -66.8]], "Midwest": [[35.8, -104.2], [49.5, -80.3]], "South": [[24.3, -106.7], [39.8, -75]], "Western mainland": [[30.8, -125], [49.5, -102]], "Alaska": [[51, -179], [72, -129]], "Hawaii": [[18.7, -160.5], [22.5, -154.5]], "American Samoa": [[-14.45, -171.1], [-13.9, -169.4]]};
+
+                    if(regions[region]){
+
+                        bounds = regions[region];
+                    }
+
+                } catch(e) {}
+            }
+
+        } else if(territorial){
+
+            bounds = [
+                [-14.39,-170.87],
+                [-14.24,-170.55]
+            ];
+
+        } else if(
+            /state_15\.html$/.test(location.pathname)
+        ){
+
+            bounds = [
+                [18.8,-160.4],
+                [22.4,-154.7]
+            ];
+
+        } else if(
+            /state_02\.html$/.test(location.pathname)
+        ){
+
+            bounds = [
+                [51,-179],
+                [72,-129]
+            ];
+
+        } else {
+
+            const extent = L.latLngBounds([]);
+
+            map.eachLayer(layer => {
+
+                if(layer instanceof L.GeoJSON){
+
+                    const b = layer.getBounds();
+
+                    if(b.isValid()){
+
+                        extent.extend(b);
+                    }
+                }
+            });
+
+            if(extent.isValid()){
+
+                bounds = extent;
+            }
+        }
+
+        if(bounds){
+
+            map.fitBounds(bounds, {
+                padding:[14,14],
+                animate:false
+            });
+        }
+    }
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(fitInitialView);
+    });
+
+    // Maintain correct map dimensions during layout changes
+    new ResizeObserver(() => {
+
+        map.invalidateSize({
+            pan:false
+        });
+
+    }).observe(mapElement);
+
+    console.log(
+        "Atlas grid ready; basemaps:",
+        bases.size
+    );
+
+});
+
+</script>
+
+<!-- ATLAS_UI_VERSION_5_df8de54b0f4b72dc -->
